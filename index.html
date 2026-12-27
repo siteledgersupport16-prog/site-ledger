@@ -1258,6 +1258,8 @@ body[data-theme="purple"] .bottom-statusbar{background:#F2ECFA;border-color:#E0D
 .theme-current{font-size:10px;color:var(--theme-swatch);font-weight:800;min-height:12px}
 @media(max-width:600px){.theme-settings{padding:12px}.theme-options{gap:7px}.theme-option{padding:7px!important}.theme-option[aria-pressed="true"]{padding:6px!important}.theme-option strong{font-size:10.5px}.theme-option small{font-size:9px}.theme-swatch{height:23px}}
 
+
+.ui-icon{width:17px;height:17px;flex:0 0 17px;display:inline-block;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ui-icon.logo-icon{width:30px;height:30px;flex-basis:30px;stroke-width:2.2}.brand-mark{display:inline-flex;align-items:center;gap:9px}.nav-item .nav-label,.section-head .section-label,.workbook-title-label{display:inline-flex;align-items:center;gap:8px;min-width:0}.nav-top .nav-item{justify-content:flex-start}.excel-ribbon-tabs button,.excel-tool{display:inline-flex;align-items:center;gap:7px}
 </style>
 </head>
 <body>
@@ -1285,7 +1287,7 @@ body[data-theme="purple"] .bottom-statusbar{background:#F2ECFA;border-color:#E0D
 <div id="appRoot" style="display:none;">
 <header class="topbar">
   <div class="brand">
-    <span class="mark">Site Ledger</span>
+    <span class="mark brand-mark">${iconSvg('ledger','logo-icon')}<span>Site Ledger</span></span>
     <span class="sub">SITE ACCOUNTS REGISTER</span>
     <span class="sub" id="syncStatus" style="margin-left:6px;">○ connecting…</span>
   </div>
@@ -1301,14 +1303,14 @@ body[data-theme="purple"] .bottom-statusbar{background:#F2ECFA;border-color:#E0D
 
 <div class="excel-ribbon">
   <div class="excel-ribbon-row excel-ribbon-tabs">
-    <button id="ribbonEntry" class="active" onclick="goTo('entry')">Daily Entry</button>
-    <button id="ribbonSummary" onclick="goTo('summary')">Summary</button>
-    <button id="ribbonAll" onclick="goTo('all')">All Entries</button>
-    <button id="ribbonProfile" onclick="goTo('profile')">Profile</button>
+    <button id="ribbonEntry" class="active" onclick="goTo('entry')">${iconSvg('entry')}Daily Entry</button>
+    <button id="ribbonSummary" onclick="goTo('summary')">${iconSvg('chart')}Summary</button>
+    <button id="ribbonAll" onclick="goTo('all')">${iconSvg('list')}All Entries</button>
+    <button id="ribbonProfile" onclick="goTo('profile')">${iconSvg('settings')}Profile</button>
   </div>
   <div class="excel-ribbon-row">
     <div class="excel-group">
-      <button class="excel-tool primary" onclick="goTo('entry')">＋ New Entry</button>
+      <button class="excel-tool primary" onclick="goTo('entry')">${iconSvg('plus')}New Entry</button>
     </div>
     <div class="excel-ribbon-sep"></div>
     <div class="excel-group">
@@ -1317,8 +1319,8 @@ body[data-theme="purple"] .bottom-statusbar{background:#F2ECFA;border-color:#E0D
     </div>
     <div class="excel-ribbon-sep"></div>
     <div class="excel-group">
-      <button class="excel-tool" onclick="goTo('summary')">⌂ Home</button>
-      <button class="excel-tool" onclick="goTo('all')">☷ Ledger</button>
+      <button class="excel-tool" onclick="goTo('summary')">${iconSvg('home')}Home</button>
+      <button class="excel-tool" onclick="goTo('all')">${iconSvg('ledger')}Ledger</button>
     </div>
     <div class="excel-group-title">TOOLS</div>
   </div>
@@ -3258,19 +3260,20 @@ function exportCurrentPdf(){
   return printSummaryReport();
 }
 
+function iconSvg(name, extraClass=''){ const p={ledger:'<path d="M4 20V10m6 10V4m6 16v-7m4 7V7M2 21h20"/>',entry:'<path d="M12 20h9M16 3l5 5L8 19l-4 1 1-4Z"/>',chart:'<path d="M4 19V5m0 14h17M7 15l4-4 3 2 5-7"/>',list:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19 15l2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V6h5v2l2 1 2-1 2 4-2 1z"/>',plus:'<path d="M12 5v14M5 12h14"/>',home:'<path d="m3 10 9-7 9 7v10H4V10"/>',labour:'<path d="m3 20 6-6m-2-2 4 4m-5-8 5-5 7 7-5 5z"/>',material:'<path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v8l9 5 9-5V8"/>',supplier:'<path d="M3 20V8l9-5 9 5v12H3ZM8 20v-6h8v6"/>',client:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 5a3 3 0 0 1 0 6"/>',engineer:'<path d="m14 6 4 4M5 19l5-5m-2-2 5-5 5 5-5 5z"/>'}; return '<svg class="ui-icon '+extraClass+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(p[name]||p.list)+'</svg>'; }
 /* ---------------- Sidebar ---------------- */
 
 function renderSidebar(){
   const v = parseView(activeView);
   const sb = document.getElementById('sidebar');
 
-  let html = `<div class="account-search"><input id="accountSearch" type="search" placeholder="⌕  Search accounts…" oninput="filterSidebarAccounts(this.value)" aria-label="Search accounts"></div>
-  <div class="workbook-pane-title"><span>YOUR ACCOUNTS</span><span>${currentUser ? escapeHtml(currentUser.displayName || currentUser.email || 'Ledger') : 'Ledger'}</span></div>
+  let html = `<div class="account-search"><input id="accountSearch" type="search" placeholder="Search accounts…" oninput="filterSidebarAccounts(this.value)" aria-label="Search accounts"></div>
+  <div class="workbook-pane-title"><span class="workbook-title-label">${iconSvg('ledger')}YOUR ACCOUNTS</span><span>${currentUser ? escapeHtml(currentUser.displayName || currentUser.email || 'Ledger') : 'Ledger'}</span></div>
   <div class="nav-top">
-    <div class="nav-item ${activeView==='entry'?'active':''}" onclick="goTo('entry')">🖊 &nbsp;Daily Entry</div>
-    <div class="nav-item ${activeView==='summary'?'active':''}" onclick="goTo('summary')">📊 &nbsp;Summary</div>
-    <div class="nav-item ${activeView==='all'?'active':''}" onclick="goTo('all')">📋 &nbsp;All Entries</div>
-    <div class="nav-item ${activeView==='profile'?'active':''}" onclick="goTo('profile')">⚙ &nbsp;Profile</div>
+    <div class="nav-item ${activeView==='entry'?'active':''}" onclick="goTo('entry')"><span class="nav-label">${iconSvg('entry')}Daily Entry</span></div>
+    <div class="nav-item ${activeView==='summary'?'active':''}" onclick="goTo('summary')"><span class="nav-label">${iconSvg('chart')}Summary</span></div>
+    <div class="nav-item ${activeView==='all'?'active':''}" onclick="goTo('all')"><span class="nav-label">${iconSvg('list')}All Entries</span></div>
+    <div class="nav-item ${activeView==='profile'?'active':''}" onclick="goTo('profile')"><span class="nav-label">${iconSvg('settings')}Profile</span></div>
   </div>`;
 
   ['labour','material','supplier','client'].forEach(section => {
@@ -3278,7 +3281,7 @@ function renderSidebar(){
     const secTotal = sectionGrandTotal(section);
     html += `<details class="section-group" ${open?'open':''} ontoggle="expandedSections['${section}']=this.open;">
       <summary class="section-head">
-        <span><span class="caret">▶</span> ${SECTION_LABELS[section].toUpperCase()}</span>
+        <span class="section-label"><span class="caret">▶</span>${iconSvg(section)}${SECTION_LABELS[section].toUpperCase()}</span>
         <span class="bal ${secTotal.balance>=0?'pos':'neg'}" style="font-weight:600;">${fmt(secTotal.balance)}</span>
       </summary>
       <div class="section-body">`;
@@ -3289,7 +3292,7 @@ function renderSidebar(){
         const isActive = v.kind === 'account' && v.section === 'client' && v.accountId === cid && v.subLedger === csub;
         const t = totalsFor('client', cid, csub);
         html += `<div class="nav-item ${isActive?'active':''}" onclick="goTo('client:${cid}:${csub}')">
-          <span>${escapeHtml(opt.label)}</span><span class="bal ${t.balance>=0?'pos':'neg'}">${fmt(t.balance)}</span>
+          <span class="nav-label">${iconSvg(csub === 'client' ? 'client' : 'engineer')}${escapeHtml(opt.label)}</span><span class="bal ${t.balance>=0?'pos':'neg'}">${fmt(t.balance)}</span>
         </div>`;
       });
     } else {
@@ -3297,7 +3300,7 @@ function renderSidebar(){
         const isActive = v.kind === 'account' && v.section === section && v.accountId === a.id;
         const t = totalsFor(section, a.id, null);
         html += `<div class="nav-item ${isActive?'active':''}" onclick="goTo('${section}:${a.id}:')">
-          <span>${escapeHtml(a.name)}</span><span class="bal ${t.balance>=0?'pos':'neg'}">${fmt(t.balance)}</span>
+          <span class="nav-label">${iconSvg(section)}${escapeHtml(a.name)}</span><span class="bal ${t.balance>=0?'pos':'neg'}">${fmt(t.balance)}</span>
         </div>`;
       });
     }
@@ -3313,7 +3316,7 @@ function renderSidebar(){
   const engBal = totalsFor('engineer', null, null).balance;
   html += `<div class="section-group">
     <div class="nav-item ${v.kind==='account' && v.section==='engineer' ? 'active':''}" onclick="goTo('engineer::')">
-      <span>⚒ &nbsp;ENGINEER</span><span class="bal ${engBal>=0?'pos':'neg'}">${fmt(engBal)}</span>
+      <span class="nav-label">${iconSvg('engineer')}ENGINEER</span><span class="bal ${engBal>=0?'pos':'neg'}">${fmt(engBal)}</span>
     </div>
   </div>`;
 
