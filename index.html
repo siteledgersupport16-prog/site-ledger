@@ -3234,7 +3234,10 @@ function parseView(view){
 }
 
 function scrollPageToTop(){
-  window.scrollTo?.({top:0,behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth'});
+  const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(typeof window.scrollTo === 'function'){
+    window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+  }
 }
 function goTo(view){
   if(view !== activeView) dateFilter = todayStr();
