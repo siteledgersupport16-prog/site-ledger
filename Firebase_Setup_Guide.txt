@@ -115,18 +115,22 @@ easiest free option is GitHub Pages:
    That's your app's permanent address. Bookmark it, and on your
    phone use "Add to Home Screen" so it opens like an app icon.
 
-STEP 6A — ENABLE AUTOMATIC GITHUB PAGES DEPLOYMENT
+STEP 6A — CONFIGURE MANUAL GITHUB PAGES DEPLOYMENT
 ------------------------------------------------------
-This repository includes a GitHub Actions workflow that publishes only
-`index.html` after an approved change is merged into `main`. The QA
-branch is not deployed.
+This repository includes a deliberately manual GitHub Actions workflow.
+Merging a pull request or pushing to `main` does NOT publish the app.
+Deployment can only be started by explicitly running the workflow from
+`main`; runs started from other branches are blocked. The workflow publishes
+only `index.html`.
 
 1. Open this repository on GitHub.
 2. Go to Settings -> Pages.
 3. Under Build and deployment -> Source, select GitHub Actions.
 4. Save the setting.
-5. After the approved pull request is merged into `main`, open the Actions
-   tab and confirm "Deploy Site Ledger to GitHub Pages" succeeds.
+5. When a deployment is separately approved, open Actions -> "Deploy Site
+   Ledger to GitHub Pages" -> Run workflow. Select `main` and run it.
+   Confirm the deployment completes successfully. Do not run this during
+   ordinary PR review or merge.
 6. The expected site URL is:
    https://siteledgersupport16-prog.github.io/site-ledger/
 
