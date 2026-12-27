@@ -1448,7 +1448,7 @@ test('Production Client Selavu Credit and Debit entries never create Engineer or
     await app.saveDailyEntry();
 
     const saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
-    assert.equal(saved.length, 1);
+    assert.equal(saved.length, 1, 'Client Selavu save failed; captured alerts: ' + JSON.stringify(app.__alerts));
     assert.equal(saved[0].section, 'client');
     assert.equal(saved[0].accountId, 'client_1');
     assert.equal(saved[0].subLedger, 'client');
