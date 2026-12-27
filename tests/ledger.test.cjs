@@ -868,7 +868,8 @@ test('generated Daily Entry combinations save every selected section and mirror 
         (selected.includes('material') ? 1 : 0) +
         (selected.includes('supplier') ? 1 : 0);
       const expectedClientMirrors = selected.includes('client')
-        ? ['labour', 'material', 'supplier'].filter(section => selected.includes(section)).length
+        ? ['labour', 'material', 'supplier'].filter(section => selected.includes(section)).length +
+          (selected.includes('engineer') ? 1 : 0)
         : 0;
       assert.equal(mirrors.filter(tx => tx.section === 'engineer').length, expectedEngineerMirrors);
       assert.equal(mirrors.filter(tx => tx.section === 'client').length, expectedClientMirrors);
@@ -884,6 +885,44 @@ test('generated Daily Entry combinations save every selected section and mirror 
     }
   }
   assert.equal(combinations, 62);
+});
+
+
+test('Engineer receipts and expenses link to the selected client Engineer Selavu ledger', async () => {
+  for (const type of ['Credit', 'Debit']) {
+    const app = loadApplication('staging/index.html');
+    prepareDailyEntry(app, ['engineer'], type);
+    app.document.getElementById('de_client_account').value = 'client_1:project';
+    await app.saveDailyEntry();
+
+    let saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+    assert.equal(saved.length, 2);
+    const engineer = saved.find(tx => tx.section === 'engineer' && !tx.auto);
+    const clientMirror = saved.find(tx => tx.section === 'client' && tx.auto);
+    assert.ok(engineer);
+    assert.ok(clientMirror);
+    assert.equal(clientMirror.subLedger, 'project');
+    assert.equal(clientMirror.accountId, 'client_1');
+    assert.equal(clientMirror.type, type);
+    assert.equal(clientMirror.amount, 100);
+    assert.equal(clientMirror.linkGroupId, engineer.linkGroupId);
+    assert.equal(app.overallTotals()[type.toLowerCase()], 100, 'business totals count the real Engineer entry once');
+
+    await app.applyTransactionEdit(clientMirror.id, {
+      date: '2026-12-27',
+      type: 'Debit',
+      amount: '125',
+      notes: 'Edited Engineer payment'
+    });
+    saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+    assert.equal(saved.length, 2);
+    assert.ok(saved.every(tx => tx.date === '2026-12-27' && tx.type === 'Debit' && tx.amount === 125));
+    assert.equal(app.overallTotals().debit, 125, 'linked mirror is excluded from business totals');
+
+    await app.deleteTransaction(clientMirror.id);
+    saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+    assert.equal(saved.length, 0, 'deleting from the Client side removes the linked Engineer transaction too');
+  }
 });
 
 test('generated Daily Entry invalid amounts are rejected without partial ledger mutation', async () => {
