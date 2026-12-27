@@ -1198,6 +1198,59 @@ table.ledger button,table.ledger .ghost,table.ledger .del-btn,
  .page-stat .label{font-size:7.5px}
 }
 
+
+/* User-selectable colour themes. Green remains the familiar default. */
+body[data-theme="blue"]{
+ --ink:#17385F;--ink-soft:#294D79;--accent:#2456A6;--accent-dark:#193F80;
+ --excel-green:#2456A6;--excel-green-dark:#173F7A;--excel-green-light:#EAF1FC;
+ --excel-header:#E3ECFA;--excel-selection:#C9DAF6;--credit:#176B55;
+}
+body[data-theme="purple"]{
+ --ink:#38264F;--ink-soft:#594273;--accent:#7046A8;--accent-dark:#573582;
+ --excel-green:#7046A8;--excel-green-dark:#513078;--excel-green-light:#F2ECFA;
+ --excel-header:#EAE1F5;--excel-selection:#D8C8EC;--credit:#28745D;
+}
+body[data-theme="blue"] header.topbar{background:linear-gradient(105deg,#173F7A,#2864B8);box-shadow:0 2px 8px rgba(23,63,122,.16)}
+body[data-theme="purple"] header.topbar{background:linear-gradient(105deg,#513078,#754BB0);box-shadow:0 2px 8px rgba(81,48,120,.16)}
+body[data-theme="blue"] .excel-tool.primary,body[data-theme="blue"] button:not(.ghost):not(.del-btn):not(.small){background:#2456A6;border-color:#2456A6}
+body[data-theme="blue"] .excel-tool.primary:hover,body[data-theme="blue"] button:not(.ghost):not(.del-btn):not(.small):hover{background:#193F80;border-color:#193F80}
+body[data-theme="purple"] .excel-tool.primary,body[data-theme="purple"] button:not(.ghost):not(.del-btn):not(.small){background:#7046A8;border-color:#7046A8}
+body[data-theme="purple"] .excel-tool.primary:hover,body[data-theme="purple"] button:not(.ghost):not(.del-btn):not(.small):hover{background:#573582;border-color:#573582}
+body[data-theme="blue"] .excel-ribbon-tabs button.active{background:#EAF1FC;color:#173F7A;border-bottom:2px solid #3974C6}
+body[data-theme="purple"] .excel-ribbon-tabs button.active{background:#F2ECFA;color:#513078;border-bottom:2px solid #8058B5}
+body[data-theme="blue"] nav.sidebar{background:#F7F9FE;border-right-color:#D3DFF2}
+body[data-theme="purple"] nav.sidebar{background:#FBF9FE;border-right-color:#E0D7EC}
+body[data-theme="blue"] .workbook-pane-title,body[data-theme="blue"] .section-group>summary.section-head{background:#EAF1FC;color:#244B83}
+body[data-theme="purple"] .workbook-pane-title,body[data-theme="purple"] .section-group>summary.section-head{background:#F2ECFA;color:#573C78}
+body[data-theme="blue"] .nav-item.active{background:#E1ECFC;color:#173F7A;border-left-color:#2456A6}
+body[data-theme="purple"] .nav-item.active{background:#EDE4F7;color:#513078;border-left-color:#7046A8}
+body[data-theme="blue"] .page-title,body[data-theme="blue"] .page-header,body[data-theme="blue"] h1.page-title,
+body[data-theme="blue"] .daily-entry-heading,body[data-theme="blue"] .account-hero{background:#EAF1FC;border-color:#D0DDF1;color:#17385F}
+body[data-theme="purple"] .page-title,body[data-theme="purple"] .page-header,body[data-theme="purple"] h1.page-title,
+body[data-theme="purple"] .daily-entry-heading,body[data-theme="purple"] .account-hero{background:#F2ECFA;border-color:#DED2EE;color:#38264F}
+body[data-theme="blue"] .daily-entry-heading h1,body[data-theme="blue"] .page-header h1,body[data-theme="blue"] .account-hero h1{color:#17385F}
+body[data-theme="purple"] .daily-entry-heading h1,body[data-theme="purple"] .page-header h1,body[data-theme="purple"] .account-hero h1{color:#38264F}
+body[data-theme="blue"] .entry-section-heading{background:#EAF1FC;color:#244B83;border-color:#D3DFF2}
+body[data-theme="purple"] .entry-section-heading{background:#F2ECFA;color:#573C78;border-color:#E0D7EC}
+body[data-theme="blue"] table.ledger thead th{background:#173F7A;border-color:#3C68A6}
+body[data-theme="purple"] table.ledger thead th{background:#513078;border-color:#7955A2}
+body[data-theme="blue"] .page-stat{border-color:#D3DFF2}
+body[data-theme="purple"] .page-stat{border-color:#E0D7EC}
+body[data-theme="blue"] .bottom-statusbar{background:#EAF1FC;border-color:#D3DFF2;color:#35577F}
+body[data-theme="purple"] .bottom-statusbar{background:#F2ECFA;border-color:#E0D7EC;color:#614A7C}
+.theme-settings{max-width:760px;margin:18px 0 28px;padding:17px;background:#fff;border:1px solid #D5E1D9;border-radius:12px;box-shadow:0 2px 7px rgba(20,55,35,.04)}
+.theme-settings h2{font-size:16px;margin:0 0 5px;color:var(--ink)}
+.theme-settings>p{font-size:12px;color:var(--muted);margin:0 0 13px}
+.theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.theme-option{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px!important;background:#fff!important;color:#24382D!important;border:1px solid #D4DED8!important;border-radius:9px!important;text-align:left;min-width:0}
+.theme-option:hover{background:#F7FAF8!important;border-color:#91B6A0!important}
+.theme-option[aria-pressed="true"]{border:2px solid var(--theme-swatch)!important;padding:9px!important;background:#F8FBF9!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--theme-swatch) 12%,transparent)}
+.theme-swatch{height:27px;border-radius:6px;background:var(--theme-swatch);display:flex;align-items:center;justify-content:flex-end;padding:0 7px;color:white;font-size:12px;font-weight:800}
+.theme-option strong{font-size:12px;color:#24382D}
+.theme-option small{font-size:10px;color:#66766C;font-weight:500}
+.theme-current{font-size:10px;color:var(--theme-swatch);font-weight:800;min-height:12px}
+@media(max-width:600px){.theme-settings{padding:12px}.theme-options{gap:7px}.theme-option{padding:7px!important}.theme-option[aria-pressed="true"]{padding:6px!important}.theme-option strong{font-size:10.5px}.theme-option small{font-size:9px}.theme-swatch{height:23px}}
+
 </style>
 </head>
 <body>
@@ -3831,6 +3884,45 @@ function renderAllEntries(){
   `;
 }
 
+
+/* ---------------- Appearance themes ---------------- */
+const SITE_LEDGER_THEMES = ['green','blue','purple'];
+function themeStorageKey(uid){
+  return 'siteLedgerThemeV1:' + String(uid || 'guest');
+}
+function readSavedTheme(uid){
+  try{
+    const saved = localStorage.getItem(themeStorageKey(uid));
+    return SITE_LEDGER_THEMES.includes(saved) ? saved : 'green';
+  }catch(e){
+    console.warn('Appearance preference could not be read:', e);
+    return 'green';
+  }
+}
+function applyAppTheme(theme){
+  const safeTheme = SITE_LEDGER_THEMES.includes(theme) ? theme : 'green';
+  if(document.body && typeof document.body.setAttribute === 'function'){
+    document.body.setAttribute('data-theme', safeTheme);
+  }
+  if(typeof document.querySelectorAll === 'function'){
+    document.querySelectorAll('.theme-option').forEach(button => {
+      const selected = button.getAttribute('data-theme-choice') === safeTheme;
+      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      const status = button.querySelector('.theme-current');
+      if(status) status.textContent = selected ? '✓ Currently selected' : '';
+    });
+  }
+  return safeTheme;
+}
+function setAppTheme(theme){
+  if(!SITE_LEDGER_THEMES.includes(theme)) return;
+  const uid = currentUser && currentUser.uid ? currentUser.uid : 'guest';
+  try{ localStorage.setItem(themeStorageKey(uid), theme); }
+  catch(e){ console.warn('Appearance preference could not be saved:', e); }
+  applyAppTheme(theme);
+}
+applyAppTheme('green');
+
 /* ---------------- Profile ---------------- */
 
 function renderProfile(){
@@ -3847,6 +3939,22 @@ function renderProfile(){
       <div class="field"><label>Address</label><input type="text" id="p_address" value="${escapeHtml(p.address)}"></div>
       <button onclick="saveProfile()">Save profile</button>
     </div>
+
+    <section class="theme-settings" aria-label="Appearance theme">
+      <h2>Appearance &amp; colour theme</h2>
+      <p>Choose the colour style for your Site Ledger workspace. Your choice is remembered for this Google account on this browser.</p>
+      <div class="theme-options">
+        <button type="button" class="theme-option" data-theme-choice="green" style="--theme-swatch:#087443" aria-pressed="false" onclick="setAppTheme('green')">
+          <span class="theme-swatch">Aa</span><strong>Emerald Green</strong><small>Fresh green and white</small><span class="theme-current"></span>
+        </button>
+        <button type="button" class="theme-option" data-theme-choice="blue" style="--theme-swatch:#2456A6" aria-pressed="false" onclick="setAppTheme('blue')">
+          <span class="theme-swatch">Aa</span><strong>Royal Blue</strong><small>Confident blue and white</small><span class="theme-current"></span>
+        </button>
+        <button type="button" class="theme-option" data-theme-choice="purple" style="--theme-swatch:#7046A8" aria-pressed="false" onclick="setAppTheme('purple')">
+          <span class="theme-swatch">Aa</span><strong>Royal Purple</strong><small>Rich purple and lavender</small><span class="theme-current"></span>
+        </button>
+      </div>
+    </section>
 
     <h1 class="page-title" style="margin-top:34px;">Backup &amp; Restore</h1>
     <p style="color:var(--muted); max-width:480px; margin-top:-8px;">
@@ -4188,6 +4296,7 @@ if(FIREBASE_CONFIGURED){
       stopLedgerListener = null;
     }
     currentUser = user;
+    applyAppTheme(user ? readSavedTheme(user.uid) : 'green');
     if(user){
       document.getElementById('signInGate').style.display = 'none';
       document.getElementById('appRoot').style.display = '';

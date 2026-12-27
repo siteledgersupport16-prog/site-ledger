@@ -1462,3 +1462,21 @@ test('Production Client Selavu Credit and Debit entries never create Engineer or
     assert.equal(app.totalsFor('engineer', null, null).debit, 0);
   }
 });
+
+test('Selectable colour themes are available without changing ledger state', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const app = loadApplication('index.html');
+  const themes = vm.runInContext("['green','blue','purple'].filter(t => SITE_LEDGER_THEMES.includes(t))", app);
+  assert.deepEqual(Array.from(themes), ['green', 'blue', 'purple']);
+  assert.doesNotThrow(() => app.setAppTheme('blue'));
+  assert.doesNotThrow(() => app.setAppTheme('purple'));
+  assert.doesNotThrow(() => app.setAppTheme('green'));
+  assert.match(source, /Appearance &amp; colour theme/);
+  assert.match(source, /data-theme-choice="green"/);
+  assert.match(source, /data-theme-choice="blue"/);
+  assert.match(source, /data-theme-choice="purple"/);
+  assert.match(source, /siteLedgerThemeV1:/);
+  assert.match(source, /readSavedTheme\(user\.uid\)/);
+  assert.match(source, /body\[data-theme="blue"\]/);
+  assert.match(source, /body\[data-theme="purple"\]/);
+});
