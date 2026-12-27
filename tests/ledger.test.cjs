@@ -521,10 +521,15 @@ class FakeFirestore {
     this.batchCommitCount = 0;
     this.transactionCommitCount = 0;
     this.failNextBatch = false;
+    this.failNextTransaction = false;
   }
   async runTransaction(callback) {
     const transaction = new FakeFirestoreTransaction(this);
     const result = await callback(transaction);
+    if (this.failNextTransaction) {
+      this.failNextTransaction = false;
+      throw new Error('Simulated transaction commit failure');
+    }
     await transaction.commit();
     this.transactionCommitCount++;
     return result;
@@ -1050,5 +1055,76 @@ test('failed transaction edit sync restores the complete previous linked group',
     /could not be synchronized/
   );
   assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(state)', app)), initial);
+});
+
+test('linked transaction edit survives a real mocked Firestore failure with full rollback and retry', async () => {
+  const app = loadApplication('staging/index.html');
+  const database = new FakeFirestore();
+  const uid = 'linked_edit_failure_user';
+  const initial = baseLinkedState();
+  database.seed('siteLedgerV2/' + uid, {
+    schemaVersion: 2,
+    migrationState: 'complete',
+    profile: initial.profile,
+    revision: 1,
+    transactionCount: initial.transactions.length,
+    accountCount: app.v2AccountDocuments(initial).length
+  });
+  for (const account of app.v2AccountDocuments(initial)) {
+    database.seed('siteLedgerV2/' + uid + '/accounts/' + account.id, account);
+  }
+  for (const tx of initial.transactions) {
+    database.seed('siteLedgerV2/' + uid + '/transactions/' + tx.id, tx);
+  }
+  installFakeDatabase(app, database);
+
+  const storage = new Map();
+  vm.runInContext(
+    'localStorage = __testStorage; state = ' + JSON.stringify(initial) +
+    '; lastSyncedState = ' + JSON.stringify(initial) +
+    '; currentUser = {uid:' + JSON.stringify(uid) + '}; storageMode = "v2";' +
+    'navigator.onLine = true; render = () => {}; setSyncStatus = () => {};',
+    Object.assign(app, { __testStorage: {
+      getItem(key) { return storage.get(key) ?? null; },
+      setItem(key, value) { storage.set(key, value); },
+      removeItem(key) { storage.delete(key); }
+    }})
+  );
+
+  database.failNextTransaction = true;
+  await assert.rejects(
+    app.applyTransactionEdit('primary_1', {
+      date: '2026-12-28', type: 'Credit', amount: '125', notes: 'must roll back'
+    }),
+    /could not be synchronized/
+  );
+
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(state)', app)), initial);
+  const afterFailure = await app.readV2State(uid, 'server');
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(afterFailure.state)),
+    initial,
+    'Firestore must retain every original transaction and mirror after the failed commit'
+  );
+  assert.equal(database.read('siteLedgerV2/' + uid).revision, 1);
+  assert.equal(database.transactionCommitCount, 0);
+
+  await app.applyTransactionEdit('primary_1', {
+    date: '2026-12-28', type: 'Credit', amount: '125', notes: 'successful retry'
+  });
+
+  const expected = JSON.parse(JSON.stringify(initial));
+  expected.transactions.forEach(tx => {
+    tx.date = '2026-12-28';
+    tx.type = 'Credit';
+    tx.amount = 125;
+  });
+  expected.transactions.find(tx => tx.id === 'primary_1').notes = 'successful retry';
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(state)', app)), expected);
+
+  const afterRetry = await app.readV2State(uid, 'server');
+  assert.deepEqual(JSON.parse(JSON.stringify(afterRetry.state)), expected);
+  assert.equal(database.read('siteLedgerV2/' + uid).revision, 2);
+  assert.equal(database.transactionCommitCount, 1);
 });
 
