@@ -228,7 +228,7 @@ test('Site Ledger renders safely and remains usable across mobile, tablet and de
 
   // Deleting a linked primary through the rendered All Entries table must
   // remove its Engineer and client-project mirrors as one linked group.
-  await page.evaluate(() => goTo('all'));
+  await page.evaluate(() => { goTo('all'); setDateFilter('all'); });
   const labourRow = page.locator('tr').filter({ hasText: 'Mason' }).first();
   await labourRow.locator('.del-btn').click();
   const afterDelete = await page.evaluate(() => ({
