@@ -769,6 +769,122 @@
     .account-toolbar{grid-template-columns:1fr 1fr;}
   }
 
+
+  /* Unified modern Site Ledger visual system — presentation only. */
+  :root{
+    --ink:#142B20;--ink-soft:#294638;--paper:#F5F8F6;--paper-raised:#FFFFFF;
+    --line:#D6E1DA;--line-strong:#B8C9BE;--credit:#087443;--debit:#B42318;
+    --accent:#087443;--accent-dark:#075B36;--muted:#52645A;--danger:#B42318;
+    --link:#176BBA;--radius:9px;
+  }
+  body{background:#F4F7F5;color:#17251E;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:14px;}
+  header.topbar{background:linear-gradient(105deg,#075B3A,#087B4B);border:0;min-height:78px;padding:10px 20px;box-shadow:0 2px 8px rgba(13,59,36,.14);}
+  .brand .mark{font-family:'IBM Plex Sans',Arial,sans-serif;font-size:22px;letter-spacing:-.4px;}
+  .brand .sub{font-family:'IBM Plex Sans',Arial,sans-serif;color:#E4F4E9;font-weight:650;}
+  .stats{gap:9px;}
+  .stat{min-width:116px;text-align:center;padding:7px 11px;background:#fff;border:1px solid #DCE9E0;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.10);}
+  .stat .label{font-size:10px;color:#405348;font-weight:750;letter-spacing:.45px;}
+  .stat .value{font-family:'IBM Plex Mono',monospace;font-size:20px;color:#142B20;font-weight:700;}
+  .stat.credit .value{color:#087443}.stat.debit .value{color:#B42318}.stat.balance .value{color:#142B20}
+  .user-badge .uname{color:#fff;font-weight:600}.user-badge button{color:#fff;border-color:#83B99A;border-radius:7px}
+  .excel-ribbon{background:#fff;border-bottom:1px solid #D5E0D9;box-shadow:0 2px 5px rgba(18,52,34,.04);}
+  .excel-ribbon-row{padding:6px 12px;gap:7px}
+  .excel-ribbon-tabs button{font-family:inherit;color:#263D31;font-weight:650;border-radius:7px 7px 0 0;padding:11px 17px}
+  .excel-ribbon-tabs button.active{background:#E5F4EA;color:#075B36;border-bottom:3px solid #087443}
+  .excel-tool,button{border-radius:7px;font-weight:650}
+  .excel-tool{padding:8px 12px;border-color:#C8D5CD;background:#fff;color:#243A2D}
+  .excel-tool.primary,button:not(.ghost):not(.del-btn):not(.small){background:#087443;color:#fff;border-color:#087443}
+  .excel-tool:hover,button.ghost:hover{background:#EDF6F0}
+  .formula-bar{display:none!important}
+  .shell{min-height:calc(100vh - 150px);background:#F4F7F5}
+  nav.sidebar{width:300px;max-width:30vw;background:#F9FBFA;border-right:1px solid #D2DED6;padding:8px 0 18px}
+  .account-search{padding:9px 12px;background:#F9FBFA}
+  .account-search input{width:100%;height:39px;border-radius:8px;border:1px solid #BCCDC2}
+  .workbook-pane-title{background:#EAF4EE;color:#244B35;height:38px;font-size:11px}
+  .nav-item{padding:10px 14px;color:#1B3024;font-size:13.5px}
+  .nav-item:hover{background:#EFF7F1}
+  .nav-item.active{background:#DDF3E7;color:#075B36;border-left:4px solid #087443}
+  .section-group>summary.section-head{background:#F0F6F2;color:#244B35;padding:10px 14px}
+  .section-group>summary.section-head:hover{background:#E5F1E9}
+  .section-body .nav-item{padding:8px 14px 8px 27px}
+  main.content{padding:20px 22px 38px;background:#F5F8F6;max-width:none;overflow-x:auto}
+  .page-title,.page-header,h1.page-title{background:#E7F4EC;border:1px solid #C9E0D1;border-radius:11px;color:#132F20;padding:16px 19px;margin:0 0 16px;font-size:24px;font-weight:750}
+  .page-header h1{color:#132F20;font-size:24px}
+  .page-stats{gap:12px}
+  .page-stat{border:1px solid #D1DED6;border-radius:10px;background:#fff;box-shadow:0 2px 6px rgba(20,55,35,.05)}
+  .period-note{background:#E8F3FC;color:#183B5B;border-radius:8px;padding:10px 12px}
+  .summary-actions,.account-toolbar{gap:8px}
+  button{min-height:36px}
+  button.ghost{background:#fff;color:#21382B;border:1px solid #B9C9BF}
+  input,select{border:1px solid #B7C8BD;border-radius:7px;background:#fff;color:#17251E;min-height:38px}
+  input:focus,select:focus{outline:3px solid rgba(23,107,186,.18);border-color:#176BBA}
+  .entry-form{background:#fff;border:1px solid #D3E0D8;border-radius:11px;padding:0;box-shadow:0 2px 7px rgba(20,55,35,.045);overflow:hidden}
+  .entry-section-card{margin:0 0 14px}
+  .entry-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#E7F3EA;color:#17432C;padding:12px 15px;border-bottom:1px solid #D0E0D5;font-size:16px;font-weight:750}
+  .entry-section-caption{font-size:10px;letter-spacing:.6px;color:#526B5C;font-weight:700}
+  .entry-form .row{display:flex;gap:12px;align-items:flex-end;padding:15px;margin:0}
+  .entry-form .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .entry-form .field label{font-size:11px;letter-spacing:.45px;color:#40564A;font-weight:750;text-transform:uppercase}
+  .entry-form .field input,.entry-form .field select{width:100%;min-width:0;min-height:40px}
+  .type-toggle{display:flex;gap:0}
+  .type-toggle button{min-width:68px;border:1px solid #B9C9BF;background:#fff;color:#253A2D;padding:9px 12px}
+  .type-toggle button.active.credit{background:#087443;color:#fff;border-color:#087443}
+  .type-toggle button.active.debit{background:#B42318;color:#fff;border-color:#B42318}
+  .link-box{margin:0 15px 14px!important;background:#F7FAF8;border:1px solid #DCE6DF;border-radius:8px;padding:12px}
+  .link-title{font-size:10px;letter-spacing:.4px;color:#40564A;font-weight:750;margin-bottom:8px}
+  .client-link-help{background:#E8F3FC;border-left:3px solid #2380C8;color:#214665;border-radius:0 8px 8px 0;padding:10px 12px;margin:0 0 14px!important;max-width:850px;font-size:12px;line-height:1.55}
+  .daily-entry-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#E7F4EC;border:1px solid #C9E0D1;border-radius:11px;padding:15px 18px;margin:0 0 16px}
+  .daily-entry-heading h1{margin:2px 0 3px;font-size:24px;line-height:1.2;color:#132F20}
+  .daily-entry-heading p{margin:0;color:#52645A;font-size:13px}
+  .page-eyebrow{font-size:10px;letter-spacing:.7px;color:#087443;font-weight:800}
+  .daily-entry-date{min-width:190px;margin:0}
+  .daily-entry-date label{font-size:10px;color:#40564A;font-weight:800;letter-spacing:.45px}
+  .daily-entry-date input{width:100%}
+  .entry-save-area{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0}
+  .entry-save-area button{padding:11px 22px;font-size:14px}
+  .entry-save-area p{margin:0;color:#52645A;font-size:12px}
+  .table-wrap{border:1px solid #C9D8D0;border-radius:9px;overflow:auto}
+  table.ledger{border-collapse:separate;border-spacing:0;min-width:720px}
+  table.ledger thead th{background:#075B3A;color:#fff;padding:12px;border-color:#2E7754}
+  table.ledger tbody td{padding:11px 12px;border-color:#D9E3DC}
+  table.ledger tbody tr:nth-child(even) td{background:#F7FAF8}
+  .pill{border-radius:6px;font-weight:750}
+  .bottom-statusbar{background:#EAF3ED;color:#344B3D;border-top:1px solid #CEDBD3}
+  .profile-form{background:#fff;border:1px solid #D5E1D9;border-radius:11px;padding:18px;box-shadow:0 2px 7px rgba(20,55,35,.04)}
+  .profile-form .field{margin-bottom:13px}
+  .account-hero{background:#E6F4EC;border-color:#C6DFCF}
+  .account-hero h1{font-family:'IBM Plex Sans',Arial,sans-serif}
+  @media(max-width:900px){
+    nav.sidebar{width:100%;max-width:none}
+    main.content{padding:14px 12px 28px}
+    .daily-entry-heading{align-items:stretch;flex-direction:column;gap:10px}
+    .daily-entry-date{width:100%;min-width:0;max-width:260px}
+  }
+  @media(max-width:600px){
+    header.topbar{padding:10px;gap:8px}
+    .stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+    .stat{min-width:0;padding:6px 3px}
+    .stat .label{font-size:8px}.stat .value{font-size:clamp(10px,3vw,14px);white-space:nowrap}
+    nav.sidebar{max-height:210px}
+    main.content{padding:10px}
+    .daily-entry-heading{padding:12px}
+    .daily-entry-heading h1{font-size:21px}
+    .entry-form .row,.entry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:12px}
+    .entry-form .field{width:100%;min-width:0!important}
+    .entry-form .field[style*="flex:1"]{grid-column:1/-1}
+    .type-toggle button{min-width:0;flex:1;padding:9px 7px}
+    .entry-section-heading{padding:10px 12px}
+    .entry-save-area{align-items:stretch;flex-direction:column}
+    .entry-save-area button{width:100%}
+    .page-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+    .page-stat{padding:8px 6px;display:block}
+    .page-stat .value{font-size:clamp(10px,3vw,14px)}
+    .account-hero{flex-direction:column}
+    .account-hero-balance{min-width:0;width:100%;border-left:0;border-top:1px solid #B6D0C0;padding:10px 0 0;text-align:left}
+    .account-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .account-filter{grid-column:1/-1}
+  }
+
 </style>
 </head>
 <body>
@@ -2893,9 +3009,9 @@ function renderDailyEntry(){
 
   function block(id, title, accountLabel, accountOptions, type, extraHTML){
     return `
-    <div class="entry-form" style="margin-bottom:20px;">
-      <div style="font-family:'Zilla Slab', serif; font-weight:700; font-size:16px; margin-bottom:12px;">${title}</div>
-      <div class="row" style="margin-bottom:${extraHTML?'0':'0'};">
+    <section class="entry-form entry-section-card">
+      <div class="entry-section-heading"><span>${title}</span><span class="entry-section-caption">ENTRY DETAILS</span></div>
+      <div class="row entry-fields" style="margin-bottom:0;">
         <div class="field" style="min-width:180px;">
           <label>${accountLabel}</label>
           <select id="de_${id}_account" ${id==='client'?'onchange="handleClientLedgerSelection()"':''}>
@@ -2908,7 +3024,7 @@ function renderDailyEntry(){
         <div class="field" style="flex:1; min-width:180px;"><label>Notes</label><input type="text" id="de_${id}_notes" placeholder="Optional note"></div>
       </div>
       ${extraHTML || ''}
-    </div>`;
+    </section>`;
   }
 
   const engineerNote = `<p style="font-size:11.5px; color:var(--muted); margin:10px 0 0;">ℹ Also recorded in your Engineer account automatically.</p>`;
@@ -2919,14 +3035,13 @@ function renderDailyEntry(){
     </div>`;
 
   document.getElementById('mainContent').innerHTML = `
-    <h1 class="page-title">Daily Entry <span style="font-size:11px; font-weight:400; color:#6A766F; margin-left:8px;">Worksheet</span></h1>
-    <div class="field" style="margin-bottom:20px;">
-      <label>Date (applies to every section below)</label>
-      <input type="date" id="de_date" value="${dateVal || todayStr()}" style="max-width:200px;">
+    <div class="daily-entry-heading">
+      <div><span class="page-eyebrow">TRANSACTION WORKSPACE</span><h1>Daily Entry</h1><p>Record receipts and expenses across your accounts.</p></div>
+      <div class="daily-entry-date field"><label for="de_date">ENTRY DATE</label><input type="date" id="de_date" value="${dateVal || todayStr()}"></div>
     </div>
 
     ${block('client', 'Client', 'Client account', clientDropdownOptions, pendingClientType)}
-    <p id="clientLinkHelp" style="font-size:12px; color:var(--muted); margin:-14px 0 20px; max-width:640px;">
+    <p id="clientLinkHelp" class="client-link-help">
       ℹ Pick the client's <strong>Engineer Selavu</strong> account above to link entries below
       (Labour, Material, Supplier and Engineer) to that project automatically. Engineer receipts and expenses
       will also appear in the selected client's Engineer Selavu account as linked entries.
@@ -2938,18 +3053,17 @@ function renderDailyEntry(){
     ${block('material', 'Material', 'Material type', materialOptions, pendingMaterialType, engineerNote + materialSupplierLink)}
     ${block('supplier', 'Supplier', 'Supplier', supplierOptions, pendingSupplierType, engineerNote)}
 
-    <div class="entry-form" id="de_engineer_block" style="margin-bottom:20px;">
-      <div style="font-family:'Zilla Slab', serif; font-weight:700; font-size:16px; margin-bottom:12px;">Engineer (personal / office expense or client payment)</div>
-      <div class="row" style="margin-bottom:0;">
+    <section class="entry-form entry-section-card" id="de_engineer_block">
+      <div class="entry-section-heading"><span>Engineer</span><span class="entry-section-caption">PERSONAL / OFFICE / CLIENT</span></div>
+      <div class="row entry-fields" style="margin-bottom:0;">
         <div class="field"><label>Type</label>${typeToggleHTML('engineer', pendingEngineerType)}</div>
         <div class="field"><label>Amount</label><input type="number" id="de_engineer_amount" min="0" step="0.01" placeholder="0.00"></div>
         <div class="field" style="flex:1; min-width:200px;"><label>Notes</label><input type="text" id="de_engineer_notes" placeholder="Optional note"></div>
       </div>
-    </div>
+    </section>
     </div>
 
-    <button id="saveEntriesBtn" onclick="saveDailyEntry()" style="font-size:15px; padding:10px 22px;">Save entries</button>
-    <p style="font-size:12px; color:var(--muted); margin-top:10px;">Leave any section blank to skip it — only sections with an amount entered will be saved.</p>
+    <div class="entry-save-area"><button id="saveEntriesBtn" onclick="saveDailyEntry()">Save entries</button><p>Leave any section blank to skip it — only sections with an amount entered will be saved.</p></div>
   `;
   handleClientLedgerSelection();
 }
