@@ -1290,7 +1290,7 @@ header.topbar .user-badge{gap:6px!important}
 
 
 /* Keep the complete brand and navigation ribbon visible while scrolling */
-.site-sticky-header{position:sticky;top:0;z-index:950;background:var(--paper);box-shadow:0 3px 12px rgba(18,52,35,.10)}
+.site-sticky-header{position:sticky;top:0;z-index:1200;background:var(--paper);box-shadow:0 3px 12px rgba(18,52,35,.10)}
 .site-sticky-header header.topbar{position:relative;top:auto}
 .site-sticky-header .excel-ribbon{position:relative;top:auto}
 #scrollToTop{position:fixed;right:24px;bottom:72px;z-index:980;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--green,#087B4B);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22);font-size:23px;font-weight:800;line-height:1;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
@@ -3411,12 +3411,22 @@ function filterSidebarAccounts(query){
 /* ---------------- Daily Entry page ---------------- */
 
 function setEntryType(block, type){
+  // Preserve all current form selections and typed values when switching Credit/Debit.
+  const formValues = {};
+  document.querySelectorAll('#mainContent [id^="de_"]').forEach(control => {
+    if(control && control.id && ('value' in control)) formValues[control.id] = control.value;
+  });
   if(block === 'client') pendingClientType = type;
   else if(block === 'labour') pendingLabourType = type;
   else if(block === 'material') pendingMaterialType = type;
   else if(block === 'supplier') pendingSupplierType = type;
   else if(block === 'engineer') pendingEngineerType = type;
   renderDailyEntry();
+  Object.entries(formValues).forEach(([id, value]) => {
+    const control = document.getElementById(id);
+    if(control && 'value' in control) control.value = value;
+  });
+  handleClientLedgerSelection();
 }
 
 function typeToggleHTML(block, current){
@@ -4357,6 +4367,16 @@ window.addEventListener('online', () => {
   if(currentUser && db){ flushOfflinePending(currentUser.uid).catch(e => console.error(e)); }
 });
 
+
+(function preventNumberWheelChanges(){
+  if(!document || typeof document.addEventListener!=='function')return;
+  document.addEventListener('wheel',function(event){
+    const target=event.target;
+    if(target && target.tagName==='INPUT' && target.type==='number'){
+      event.preventDefault();
+    }
+  },{capture:true,passive:false});
+})();
 
 function scrollPageToTop(){
   window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
