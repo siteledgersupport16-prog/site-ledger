@@ -1134,3 +1134,97 @@ test('linked transaction edit survives a real mocked Firestore failure with full
   assert.equal(database.transactionCommitCount, 1);
 });
 
+test('duplicate Daily Entry submissions while the first save is pending create only one linked group', async () => {
+  const app = loadApplication('staging/index.html');
+  prepareDailyEntry(app, ['labour'], 'Debit');
+  let finishSave;
+  let saveCalls = 0;
+  const pendingSave = new Promise(resolve => { finishSave = resolve; });
+  app.__pendingSave = () => {
+    saveCalls++;
+    return pendingSave;
+  };
+  vm.runInContext('saveState = __pendingSave', app);
+
+  const firstSubmission = app.saveDailyEntry();
+  const duplicateSubmission = app.saveDailyEntry();
+  await duplicateSubmission;
+
+  const whilePending = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+  assert.equal(saveCalls, 1, 'the in-progress guard must allow only one persistence call');
+  assert.equal(whilePending.length, 2, 'one labour entry and its engineer mirror must be created once');
+  assert.equal(new Set(whilePending.map(tx => tx.linkGroupId)).size, 1);
+
+  finishSave(true);
+  await firstSubmission;
+  const saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+  assert.equal(saved.length, 2);
+  assert.equal(saveCalls, 1);
+});
+
+test('failed Daily Entry persistence rolls back completely and a retry saves exactly one linked group', async () => {
+  const app = loadApplication('staging/index.html');
+  prepareDailyEntry(app, ['labour'], 'Credit');
+  let saveCalls = 0;
+  app.__retrySave = async () => ++saveCalls > 1;
+  vm.runInContext('saveState = __retrySave', app);
+
+  await app.saveDailyEntry();
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app)), []);
+  assert.equal(saveCalls, 1);
+
+  await app.saveDailyEntry();
+  const saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+  assert.equal(saveCalls, 2);
+  assert.equal(saved.length, 2);
+  assert.equal(saved.filter(tx => !tx.auto).length, 1);
+  assert.equal(saved.filter(tx => tx.auto && tx.section === 'engineer').length, 1);
+  assert.equal(new Set(saved.map(tx => tx.linkGroupId)).size, 1);
+});
+
+test('invalid transaction edit values never partially change a linked group', async () => {
+  const invalidValues = [
+    { date: '2026-12-28', type: 'Debit', amount: '0', notes: 'invalid' },
+    { date: '2026-12-28', type: 'Debit', amount: '-1', notes: 'invalid' },
+    { date: '2026-12-28', type: 'Debit', amount: '1.239', notes: 'invalid' },
+    { date: '2026-12-28', type: 'Transfer', amount: '10', notes: 'invalid' },
+    { date: '2026-12-28', type: 'Debit', amount: '10', notes: 'x'.repeat(501) }
+  ];
+
+  for (const values of invalidValues) {
+    const app = loadApplication();
+    const initial = baseLinkedState();
+    vm.runInContext(
+      'state = ' + JSON.stringify(initial) + '; saveState = async () => true; render = () => {};',
+      app
+    );
+    await assert.rejects(app.applyTransactionEdit('primary_1', values));
+    assert.deepEqual(
+      JSON.parse(vm.runInContext('JSON.stringify(state)', app)),
+      initial,
+      'invalid edit must leave all linked transaction copies unchanged'
+    );
+  }
+});
+
+test('concurrent remote entry is preserved while a local linked transaction edit is merged', () => {
+  const app = loadApplication();
+  const base = baseLinkedState();
+  const local = JSON.parse(JSON.stringify(base));
+  local.transactions.forEach(tx => {
+    tx.date = '2026-12-28';
+    tx.type = 'Credit';
+    tx.amount = 125;
+  });
+  local.transactions.find(tx => tx.id === 'primary_1').notes = 'edited primary';
+  const remote = withRemoteConcurrentEntry(base);
+
+  const merged = app.mergeLocalChanges(base, local, remote);
+  const editedGroup = merged.transactions.filter(tx => tx.linkGroupId === 'group_1');
+  assert.equal(editedGroup.length, 4);
+  assert.ok(editedGroup.every(tx =>
+    tx.date === '2026-12-28' && tx.type === 'Credit' && tx.amount === 125
+  ));
+  assert.equal(editedGroup.find(tx => tx.id === 'primary_1').notes, 'edited primary');
+  assert.ok(merged.transactions.some(tx => tx.id === 'remote_entry'));
+});
