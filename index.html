@@ -943,7 +943,9 @@ function normalizeStateShape(data){
           ? ['engineer','client','supplier']
           : primary.section === 'supplier'
             ? ['engineer','client']
-            : [];
+            : primary.section === 'engineer'
+              ? ['client']
+              : [];
       if(!allowed.includes(t.section)){
         throw new Error(`Invalid linked destination for transaction: ${t.id}`);
       }
