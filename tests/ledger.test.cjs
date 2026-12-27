@@ -1467,7 +1467,7 @@ test('Selectable colour themes are available without changing ledger state', () 
   const source = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const app = loadApplication('index.html');
   const themes = vm.runInContext("['green','blue','purple'].filter(t => SITE_LEDGER_THEMES.includes(t))", app);
-  assert.deepEqual(themes, ['green', 'blue', 'purple']);
+  assert.deepEqual(Array.from(themes), ['green', 'blue', 'purple']);
   assert.doesNotThrow(() => app.setAppTheme('blue'));
   assert.doesNotThrow(() => app.setAppTheme('purple'));
   assert.doesNotThrow(() => app.setAppTheme('green'));
