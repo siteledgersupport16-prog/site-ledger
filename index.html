@@ -1290,9 +1290,7 @@ header.topbar .user-badge{gap:6px!important}
 
 
 /* Keep the complete brand and navigation ribbon visible while scrolling */
-.site-sticky-header{position:fixed;top:0;left:0;right:0;z-index:1200;background:var(--paper);box-shadow:0 3px 12px rgba(18,52,35,.10)}
-#appRoot{--site-header-height:0px}
-#appRoot>.shell{margin-top:var(--site-header-height)}
+.site-sticky-header{position:sticky;top:0;z-index:1200;background:var(--paper);box-shadow:0 3px 12px rgba(18,52,35,.10)}
 .site-sticky-header header.topbar{position:relative;top:auto}
 .site-sticky-header .excel-ribbon{position:relative;top:auto}
 #scrollToTop{position:fixed;right:24px;bottom:72px;z-index:980;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--green,#087B4B);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22);font-size:23px;font-weight:800;line-height:1;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
@@ -4371,22 +4369,14 @@ window.addEventListener('online', () => {
 
 
 (function preventNumberWheelChanges(){
+  if(!document || typeof document.addEventListener!=='function')return;
   document.addEventListener('wheel',function(event){
     const target=event.target;
-    if(target instanceof HTMLInputElement && target.type==='number'){
+    if(target && target.tagName==='INPUT' && target.type==='number'){
       event.preventDefault();
     }
   },{capture:true,passive:false});
 })();
-function syncFixedHeaderHeight(){
-  const header=document.querySelector('.site-sticky-header');
-  const app=document.getElementById('appRoot');
-  if(!header||!app)return;
-  app.style.setProperty('--site-header-height',header.getBoundingClientRect().height+'px');
-}
-window.addEventListener('resize',syncFixedHeaderHeight,{passive:true});
-window.addEventListener('load',syncFixedHeaderHeight);
-syncFixedHeaderHeight();
 
 function scrollPageToTop(){
   window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
