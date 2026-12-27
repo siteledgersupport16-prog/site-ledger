@@ -945,7 +945,7 @@ function normalizeStateShape(data){
             ? ['engineer','client']
             : primary.section === 'engineer'
               ? ['client']
-              : primary.section === 'client' && primary.type === 'Credit'
+              : primary.section === 'client'
                 ? ['engineer']
                 : [];
       if(!allowed.includes(t.section)){
@@ -2107,10 +2107,10 @@ async function saveDailyEntry(){
         type: pendingClientType, amount:clientAmt, notes,
         linkGroupId:lg, auto:false, createdAt:createdAt++
       });
-      // Client credits are real receipts for the business and must also appear
-      // in the main Engineer ledger as a linked mirror. Debits retain the
-      // existing Client-only behaviour.
-      if(pendingClientType === 'Credit'){
+      // Every Client entry (Credit or Debit) must also appear in the
+      // main Engineer ledger as a linked mirror, with the source account
+      // identified in the Engineer notes when no note was entered.
+      {
         state.transactions.push({
           id:uid('t'), date, section:'engineer', accountId:null, subLedger:null,
           type:pendingClientType, amount:clientAmt,
