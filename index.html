@@ -3901,13 +3901,17 @@ function readSavedTheme(uid){
 }
 function applyAppTheme(theme){
   const safeTheme = SITE_LEDGER_THEMES.includes(theme) ? theme : 'green';
-  if(document.body) document.body.setAttribute('data-theme', safeTheme);
-  document.querySelectorAll('.theme-option').forEach(button => {
-    const selected = button.getAttribute('data-theme-choice') === safeTheme;
-    button.setAttribute('aria-pressed', selected ? 'true' : 'false');
-    const status = button.querySelector('.theme-current');
-    if(status) status.textContent = selected ? '✓ Currently selected' : '';
-  });
+  if(document.body && typeof document.body.setAttribute === 'function'){
+    document.body.setAttribute('data-theme', safeTheme);
+  }
+  if(typeof document.querySelectorAll === 'function'){
+    document.querySelectorAll('.theme-option').forEach(button => {
+      const selected = button.getAttribute('data-theme-choice') === safeTheme;
+      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      const status = button.querySelector('.theme-current');
+      if(status) status.textContent = selected ? '✓ Currently selected' : '';
+    });
+  }
   return safeTheme;
 }
 function setAppTheme(theme){
