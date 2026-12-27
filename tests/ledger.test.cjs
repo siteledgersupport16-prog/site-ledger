@@ -1339,6 +1339,36 @@ test('concurrent remote entry is preserved while a local linked transaction edit
 });
 
 
+
+test('Client selector names both ledgers explicitly and toggles Client Selavu-only form mode', () => {
+  const app = loadApplication('staging/index.html');
+  vm.runInContext(`
+    state = {
+      accounts: { labour:[], material:[], supplier:[], client:[{id:'client_1',name:'Vijaya'}] },
+      profile: {name:'',business:'',phone:'',address:''},
+      transactions: []
+    };
+  `, app);
+  const options = JSON.parse(vm.runInContext('JSON.stringify(flattenedClientList())', app));
+  assert.deepEqual(options, [
+    { value:'client_1:project', label:'Vijaya — Engineer Selavu' },
+    { value:'client_1:client', label:'Vijaya — Client Selavu' }
+  ]);
+
+  const nonClient = app.document.getElementById('nonClientEntrySections');
+  const help = app.document.getElementById('clientLinkHelp');
+  const selector = app.document.getElementById('de_client_account');
+  selector.value = 'client_1:client';
+  app.handleClientLedgerSelection();
+  assert.equal(nonClient.style.display, 'none');
+  assert.equal(help.style.display, 'none');
+
+  selector.value = 'client_1:project';
+  app.handleClientLedgerSelection();
+  assert.equal(nonClient.style.display, '');
+  assert.equal(help.style.display, '');
+});
+
 test('Client Selavu credits and debits stay only in the selected Client Selavu ledger', async () => {
   for (const type of ['Credit', 'Debit']) {
     const app = loadApplication('staging/index.html');
