@@ -1332,6 +1332,12 @@ input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0
 }
 #appRoot{--site-header-height:0px;padding-top:var(--site-header-height)!important}
 
+
+/* The document, not an inner panel, owns vertical scrolling under the fixed ribbon */
+#appRoot .shell{overflow:visible!important}
+#appRoot main.content{overflow:visible!important;min-height:0}
+#appRoot nav.sidebar{overflow:visible!important}
+
 </style>
 </head>
 <body>
@@ -4394,25 +4400,31 @@ window.addEventListener('online', () => {
 
 
 function syncPinnedHeaderHeight(){
-  if(typeof document==='undefined')return;
+  if(typeof document==='undefined' || typeof document.querySelector!=='function' || typeof document.getElementById!=='function')return;
   const header=document.querySelector('.site-sticky-header');
   const app=document.getElementById('appRoot');
-  if(!header||!app)return;
+  if(!header||!app || typeof header.getBoundingClientRect!=='function' || !app.style || typeof app.style.setProperty!=='function')return;
   const height=header.getBoundingClientRect().height;
-  if(height>0)app.style.setProperty('--site-header-height',height+'px');
+  if(height>0){
+    const next=height+'px';
+    if(app.style.getPropertyValue('--site-header-height')!==next)app.style.setProperty('--site-header-height',next);
+  }
 }
 (function initPinnedHeader(){
-  if(typeof document==='undefined' || typeof window==='undefined')return;
-  syncPinnedHeaderHeight();
-  window.addEventListener('load',syncPinnedHeaderHeight);
-  window.addEventListener('resize',syncPinnedHeaderHeight,{passive:true});
+  if(typeof document==='undefined' || typeof window==='undefined' || typeof document.querySelector!=='function' || typeof document.getElementById!=='function')return;
+  const refresh=()=>syncPinnedHeaderHeight();
+  refresh();
+  if(typeof window.addEventListener==='function'){
+    window.addEventListener('load',refresh);
+    window.addEventListener('resize',refresh,{passive:true});
+  }
   if(typeof ResizeObserver!=='undefined'){
     const header=document.querySelector('.site-sticky-header');
-    if(header)new ResizeObserver(syncPinnedHeaderHeight).observe(header);
+    if(header)new ResizeObserver(refresh).observe(header);
   }
   if(typeof MutationObserver!=='undefined'){
     const app=document.getElementById('appRoot');
-    if(app)new MutationObserver(syncPinnedHeaderHeight).observe(app,{attributes:true,attributeFilter:['style','class']});
+    if(app)new MutationObserver(refresh).observe(app,{attributes:true,attributeFilter:['style','class']});
   }
 })();
 
