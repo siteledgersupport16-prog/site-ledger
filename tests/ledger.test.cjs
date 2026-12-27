@@ -903,3 +903,71 @@ test('generated Daily Entry missing-account checks reject all four account-backe
     assert.equal(app.__alerts.some(message => new RegExp('Select a ' + section + ' account').test(message)), true);
   }
 });
+
+test('deleting an account that owns a primary entry removes its complete linked group', async () => {
+  const app = loadApplication();
+  const initial = baseLinkedState();
+  initial.transactions.push(transaction(
+    'unrelated_entry', 'engineer', null, null, 'Credit', 9000,
+    'unrelated_group', false, 10
+  ));
+  vm.runInContext('state = ' + JSON.stringify(initial) + '; saveState = async () => true; render = () => {}; confirm = () => true;', app);
+
+  await app.deleteAccount('material', 'material_1');
+  const after = JSON.parse(vm.runInContext('JSON.stringify(state)', app));
+
+  assert.equal(after.accounts.material.some(account => account.id === 'material_1'), false);
+  assert.equal(after.transactions.some(tx => tx.linkGroupId === 'group_1'), false);
+  assert.deepEqual(after.transactions.map(tx => tx.id), ['unrelated_entry']);
+});
+
+test('deleting a client account removes its incoming mirror but preserves the source transaction', async () => {
+  const app = loadApplication();
+  const initial = baseLinkedState();
+  vm.runInContext('state = ' + JSON.stringify(initial) + '; saveState = async () => true; render = () => {}; confirm = () => true;', app);
+
+  await app.deleteAccount('client', 'client_1');
+  const after = JSON.parse(vm.runInContext('JSON.stringify(state)', app));
+
+  assert.equal(after.accounts.client.some(account => account.id === 'client_1'), false);
+  assert.deepEqual(
+    after.transactions.map(tx => tx.id).sort(),
+    ['engineer_1', 'primary_1', 'supplier_1']
+  );
+  assert.equal(after.transactions.some(tx => tx.auto === false), true);
+});
+
+test('failed account deletion sync restores the complete previous ledger', async () => {
+  const app = loadApplication();
+  const initial = baseLinkedState();
+  vm.runInContext('state = ' + JSON.stringify(initial) + '; saveState = async () => false; render = () => {}; confirm = () => true;', app);
+
+  await app.deleteAccount('material', 'material_1');
+  const after = JSON.parse(vm.runInContext('JSON.stringify(state)', app));
+
+  assert.deepEqual(after, initial);
+});
+
+test('deleting a primary transaction through the UI handler removes every linked mirror', async () => {
+  const app = loadApplication();
+  const initial = baseLinkedState();
+  vm.runInContext('state = ' + JSON.stringify(initial) + '; saveState = async () => true; render = () => {}; confirm = () => true;', app);
+
+  await app.deleteTransaction('primary_1');
+  const after = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+
+  assert.equal(after.some(tx => tx.linkGroupId === 'group_1'), false);
+  assert.deepEqual(after, []);
+});
+
+test('cancelling primary transaction deletion leaves the ledger unchanged', async () => {
+  const app = loadApplication();
+  const initial = baseLinkedState();
+  vm.runInContext('state = ' + JSON.stringify(initial) + '; saveState = async () => true; render = () => {}; confirm = () => false;', app);
+
+  await app.deleteTransaction('primary_1');
+  const after = JSON.parse(vm.runInContext('JSON.stringify(state)', app));
+
+  assert.deepEqual(after, initial);
+});
+
