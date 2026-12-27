@@ -866,7 +866,8 @@ test('generated Daily Entry combinations save every selected section and mirror 
       const expectedEngineerMirrors =
         (selected.includes('labour') ? 1 : 0) +
         (selected.includes('material') ? 1 : 0) +
-        (selected.includes('supplier') ? 1 : 0);
+        (selected.includes('supplier') ? 1 : 0) +
+        (selected.includes('client') && type === 'Credit' ? 1 : 0);
       const expectedClientMirrors = selected.includes('client')
         ? ['labour', 'material', 'supplier'].filter(section => selected.includes(section)).length +
           (selected.includes('engineer') ? 1 : 0)
@@ -887,6 +888,49 @@ test('generated Daily Entry combinations save every selected section and mirror 
   assert.equal(combinations, 62);
 });
 
+
+test('Client credits create a linked main Engineer receipt with source identification', async () => {
+  const app = loadApplication('staging/index.html');
+  prepareDailyEntry(app, ['client'], 'Credit');
+  await app.saveDailyEntry();
+
+  let saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+  assert.equal(saved.length, 2);
+  const client = saved.find(tx => tx.section === 'client' && !tx.auto);
+  const engineerMirror = saved.find(tx => tx.section === 'engineer' && tx.auto);
+  assert.ok(client);
+  assert.ok(engineerMirror);
+  assert.equal(engineerMirror.type, 'Credit');
+  assert.equal(engineerMirror.amount, 100);
+  assert.equal(engineerMirror.date, client.date);
+  assert.equal(engineerMirror.linkGroupId, client.linkGroupId);
+  assert.match(engineerMirror.notes, /Client: Client One/);
+  assert.equal(app.overallTotals().credit, 100, 'business totals count the Client receipt once');
+
+  const engineerSource = vm.runInContext('primarySiblingLabelFor(state.transactions.find(tx => tx.section === "engineer"))', app);
+  assert.match(engineerSource, /Client One/);
+
+  await app.applyTransactionEdit(engineerMirror.id, {
+    date: '2026-12-27', type: 'Credit', amount: '125', notes: 'Edited client receipt'
+  });
+  saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+  assert.ok(saved.every(tx => tx.date === '2026-12-27' && tx.type === 'Credit' && tx.amount === 125));
+  assert.equal(app.overallTotals().credit, 125);
+
+  await app.deleteTransaction(engineerMirror.id);
+  saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+  assert.equal(saved.length, 0, 'deleting the Engineer mirror removes its Client primary');
+});
+
+test('Client debits do not create an Engineer receipt mirror', async () => {
+  const app = loadApplication('staging/index.html');
+  prepareDailyEntry(app, ['client'], 'Debit');
+  await app.saveDailyEntry();
+  const saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+  assert.equal(saved.length, 1);
+  assert.equal(saved[0].section, 'client');
+  assert.equal(app.overallTotals().debit, 100);
+});
 
 test('Engineer receipts and expenses link to the selected client Engineer Selavu ledger', async () => {
   for (const type of ['Credit', 'Debit']) {
