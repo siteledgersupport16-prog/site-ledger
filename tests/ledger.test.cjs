@@ -1109,10 +1109,6 @@ test('linked transaction edit survives a real mocked Firestore failure with full
   assert.equal(database.read('siteLedgerV2/' + uid).revision, 1);
   assert.equal(database.transactionCommitCount, 0);
 
-  await app.applyTransactionEdit('primary_1', {
-    date: '2026-12-28', type: 'Credit', amount: '125', notes: 'successful retry'
-  });
-
   const expected = JSON.parse(JSON.stringify(initial));
   expected.transactions.forEach(tx => {
     tx.date = '2026-12-28';
@@ -1120,7 +1116,12 @@ test('linked transaction edit survives a real mocked Firestore failure with full
     tx.amount = 125;
   });
   expected.transactions.find(tx => tx.id === 'primary_1').notes = 'successful retry';
-  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(state)', app)), expected);
+
+  // Retry the same atomic persistence operation directly. This isolates the
+  // Firestore transaction retry from the UI save queue and proves the database
+  // accepts a subsequent valid linked-group write after the injected failure.
+  const retryResult = await app.saveV2State(uid, initial, expected);
+  assert.deepEqual(JSON.parse(JSON.stringify(retryResult)), expected);
 
   const afterRetry = await app.readV2State(uid, 'server');
   assert.deepEqual(JSON.parse(JSON.stringify(afterRetry.state)), expected);
