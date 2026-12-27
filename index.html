@@ -2950,6 +2950,7 @@ async function saveDailyEntry(){
       presetAccount = null;
       alert('1 Client Selavu entry saved. It was recorded only in the selected Client Selavu account.');
       render();
+      scrollPageToTop();
       return;
     }
 
@@ -3082,6 +3083,7 @@ async function saveDailyEntry(){
     presetAccount = null;
     alert(savedCount + ' entr' + (savedCount>1?'ies':'y') + ' saved.' + (sharedClientId ? ' Linked to ' + accountName('client', sharedClientId) + "'s project." : ''));
     render();
+    scrollPageToTop();
   }catch(e){
     state = previousState;
     render();
@@ -3231,13 +3233,16 @@ function parseView(view){
   return { kind:'account', section: parts[0], accountId: parts[1] || null, subLedger: parts[2] || null };
 }
 
+function scrollPageToTop(){
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
 function goTo(view){
   if(view !== activeView) dateFilter = todayStr();
   activeView = view;
   render();
   // Page navigation should always start at the top, even when the user
   // selects another view after scrolling far down the current page.
-  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  scrollPageToTop();
 }
 function setDateFilter(value){
   if(value !== 'all' && !isValidDateString(value)) return;
