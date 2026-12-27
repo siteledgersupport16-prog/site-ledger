@@ -1288,6 +1288,19 @@ header.topbar .user-badge{gap:6px!important}
  .excel-tool{min-height:29px!important;padding:4px 7px!important;font-size:10px!important}
 }
 
+
+/* Keep the complete brand and navigation ribbon visible while scrolling */
+.site-sticky-header{position:sticky;top:0;z-index:950;background:var(--paper);box-shadow:0 3px 12px rgba(18,52,35,.10)}
+.site-sticky-header header.topbar{position:relative;top:auto}
+.site-sticky-header .excel-ribbon{position:relative;top:auto}
+#scrollToTop{position:fixed;right:24px;bottom:72px;z-index:980;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--green,#087B4B);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22);font-size:23px;font-weight:800;line-height:1;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+#scrollToTop.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+#scrollToTop:hover{filter:brightness(1.08);transform:translateY(-2px)}
+#scrollToTop:focus-visible{outline:3px solid #F4C95D;outline-offset:3px}
+@media(max-width:760px){#scrollToTop{right:14px;bottom:62px;width:40px;height:40px;font-size:21px}}
+@media(prefers-reduced-motion:reduce){#scrollToTop{transition:none}html:focus-within{scroll-behavior:auto}}
+@media print{.site-sticky-header,#scrollToTop{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -1313,6 +1326,7 @@ header.topbar .user-badge{gap:6px!important}
 </div>
 
 <div id="appRoot" style="display:none;">
+<div class="site-sticky-header">
 <header class="topbar">
   <div class="brand">
     <span class="mark brand-mark"><svg class="ui-icon logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10m6 10V4m6 16v-7m4 7V7M2 21h20"/></svg><span>Site Ledger</span></span>
@@ -1357,7 +1371,7 @@ header.topbar .user-badge{gap:6px!important}
     <div class="fx-box">fx</div>
     <div class="formula-value" id="excelFormulaValue">Site Ledger</div>
   </div>
-</div>
+</div><!-- /.site-sticky-header -->
 
 <div class="shell">
   <nav class="sidebar" id="sidebar"><!-- rendered by JS --></nav>
@@ -1370,6 +1384,7 @@ header.topbar .user-badge{gap:6px!important}
   <div class="status-right"><span>Site Ledger</span><span>Accounts register</span></div>
 </div>
 
+<button id="scrollToTop" type="button" aria-label="Back to top" title="Back to top" onclick="scrollPageToTop()">↑</button>
 <div id="printArea"></div>
 </div><!-- /#appRoot -->
 
@@ -4324,6 +4339,18 @@ function escapeJs(s){
 window.addEventListener('online', () => {
   if(currentUser && db){ flushOfflinePending(currentUser.uid).catch(e => console.error(e)); }
 });
+
+
+function scrollPageToTop(){
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+(function initScrollToTop(){
+  const button=document.getElementById('scrollToTop');
+  if(!button)return;
+  const update=()=>button.classList.toggle('is-visible',window.scrollY>260);
+  window.addEventListener('scroll',update,{passive:true});
+  update();
+})();
 
 /* ---------------- Boot ---------------- */
 
