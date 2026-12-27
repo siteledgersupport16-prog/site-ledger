@@ -444,6 +444,7 @@
   .account-date-actions button{ padding:4px 8px; font-size:10.5px; }
   .account-date-body{ padding:8px; background:#fff; }
   .account-date-body .table-wrap{ border:0; }
+   .account-date-body table.ledger th:last-child,.account-date-body table.ledger td:last-child{width:112px;min-width:112px;white-space:nowrap;text-align:center;}
   .account-date-empty{ padding:18px 12px; border:1px dashed #C7D1CB; color:#738078; font-size:11.5px; background:#FBFCFB; }
   @media (max-width: 900px){
     .all-entry-date-totals{ gap:6px; }
@@ -3516,7 +3517,7 @@ function renderAccountPage(section, accountId, subLedger){
       </summary>
       <div class="account-date-body">
         <div class="table-wrap"><table class="ledger">
-          <thead><tr><th class="date">Date</th><th>Type</th><th class="num">Amount</th>${extraHeader}<th>Notes</th><th class="num">Running balance</th><th></th></tr></thead>
+          <thead><tr><th class="date">Date</th><th>Type</th><th class="num">Amount</th>${extraHeader}<th>Notes</th><th class="num">Running balance</th><th class="actions">Actions</th></tr></thead>
           <tbody>${rows || '<tr><td colspan="7"><div class="account-date-empty">No entries for this date.</div></td></tr>'}</tbody>
         </table></div>
       </div>
