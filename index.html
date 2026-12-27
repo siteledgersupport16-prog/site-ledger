@@ -4363,7 +4363,7 @@ function scrollPageToTop(){
 }
 (function initScrollToTop(){
   const button=document.getElementById('scrollToTop');
-  if(!button)return;
+  if(!button || !button.classList || typeof button.classList.toggle !== 'function')return;
   const update=()=>button.classList.toggle('is-visible',window.scrollY>260);
   window.addEventListener('scroll',update,{passive:true});
   update();
