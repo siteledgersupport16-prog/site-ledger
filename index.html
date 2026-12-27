@@ -200,6 +200,13 @@
   .del-btn{ background:none; border:none; color:var(--muted); font-size:15px; cursor:pointer; padding:0 4px; }
   .del-btn:hover{ color:var(--debit); }
 
+  .transaction-edit-backdrop{position:fixed;inset:0;z-index:1200;background:rgba(20,30,25,.48);display:flex;align-items:center;justify-content:center;padding:16px;}
+  .transaction-edit-dialog{width:min(100%,520px);background:#fff;border:1px solid #CBD5CF;box-shadow:0 12px 36px rgba(0,0,0,.22);padding:18px;}
+  .transaction-edit-dialog h2{font-size:18px;margin:0 0 8px;color:#26332C;}
+  .transaction-edit-dialog .edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+  .transaction-edit-dialog .field input,.transaction-edit-dialog .field select{width:100%;}
+  .transaction-edit-dialog .edit-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;}
+  .transaction-edit-dialog .edit-linked-note{font-size:12px;color:#5C6962;background:#F1F5F2;border:1px solid #D5DDD8;padding:9px;margin-top:10px;}
   .empty-state{ border:1px dashed var(--line-strong); border-radius:var(--radius); padding:36px 20px; text-align:center; color:var(--muted); }
   .integrity-sidebar{padding:14px 16px; color:#7A2E24; display:flex; flex-direction:column; gap:4px; font-size:11.5px;}
   .integrity-sidebar strong{font-size:12px;}
@@ -2125,6 +2132,102 @@ async function saveDailyEntry(){
   }
 }
 
+function closeTransactionEditor(){
+  const dialog = document.getElementById('transactionEditBackdrop');
+  if(dialog) dialog.remove();
+}
+
+function openTransactionEditor(id){
+  const selected = state.transactions.find(t => t.id === id);
+  if(!selected) return;
+  const primary = selected.auto
+    ? state.transactions.find(t => !t.auto && t.linkGroupId === selected.linkGroupId)
+    : selected;
+  if(!primary){
+    alert('The original transaction for this linked entry could not be found. No changes were made.');
+    return;
+  }
+  const siblings = state.transactions.filter(t => t.linkGroupId === primary.linkGroupId && t.id !== primary.id);
+  const linkedMessage = siblings.length
+    ? 'This transaction has linked ledger copies. Saving will update their date, type and amount together; their individual notes will be preserved.'
+    : 'This transaction has no linked copies.';
+  const existing = document.getElementById('transactionEditBackdrop');
+  if(existing) existing.remove();
+  const backdrop = document.createElement('div');
+  backdrop.id = 'transactionEditBackdrop';
+  backdrop.className = 'transaction-edit-backdrop';
+  backdrop.innerHTML = `
+    <section class="transaction-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="transactionEditTitle">
+      <h2 id="transactionEditTitle">Edit transaction</h2>
+      <p style="font-size:12px;color:#5C6962;margin:0;">${escapeHtml(SECTION_LABELS[primary.section])} · ${escapeHtml(accountLabel(primary.section,primary.accountId,primary.subLedger))}</p>
+      <div class="edit-grid">
+        <div class="field"><label for="editTxDate">Date</label><input id="editTxDate" type="date" value="${escapeHtml(primary.date)}"></div>
+        <div class="field"><label for="editTxType">Type</label><select id="editTxType"><option value="Credit" ${primary.type==='Credit'?'selected':''}>Credit</option><option value="Debit" ${primary.type==='Debit'?'selected':''}>Debit</option></select></div>
+        <div class="field"><label for="editTxAmount">Amount (₹)</label><input id="editTxAmount" type="number" min="0.01" step="0.01" inputmode="decimal" value="${escapeHtml(String(primary.amount))}"></div>
+        <div class="field"><label for="editTxNotes">Notes</label><input id="editTxNotes" type="text" maxlength="500" value="${escapeHtml(primary.notes||'')}"></div>
+      </div>
+      <div class="edit-linked-note">${escapeHtml(linkedMessage)}${selected.auto?' You selected a linked copy; the original transaction is being edited.':''}</div>
+      <div class="edit-actions" style="margin-top:16px;">
+        <button class="ghost" type="button" onclick="closeTransactionEditor()">Cancel</button>
+        <button type="button" id="saveTransactionEditBtn" onclick="saveTransactionEdit('${escapeJs(primary.id)}')">Save changes</button>
+      </div>
+    </section>`;
+  backdrop.addEventListener('click', event => { if(event.target === backdrop) closeTransactionEditor(); });
+  document.body.appendChild(backdrop);
+  const dateInput = document.getElementById('editTxDate');
+  if(dateInput) dateInput.focus();
+}
+
+async function applyTransactionEdit(id, values){
+  const selected = state.transactions.find(t => t.id === id);
+  if(!selected) throw new Error('The transaction no longer exists. Refresh the ledger and try again.');
+  const primary = selected.auto
+    ? state.transactions.find(t => !t.auto && t.linkGroupId === selected.linkGroupId)
+    : selected;
+  if(!primary) throw new Error('The original linked transaction could not be found.');
+  const date = String(values.date || '');
+  if(!isValidDateString(date)) throw new Error('Please enter a valid transaction date.');
+  if(!['Credit','Debit'].includes(values.type)) throw new Error('Choose Credit or Debit.');
+  const amount = normalizeMoney(values.amount);
+  const notes = String(values.notes || '').trim();
+  if(notes.length > 500) throw new Error('Notes cannot exceed 500 characters.');
+  const previous = cloneState(state);
+  const group = state.transactions.filter(t => t.linkGroupId === primary.linkGroupId);
+  if(!group.some(t => t.id === primary.id && !t.auto)) throw new Error('The linked transaction group is invalid.');
+  group.forEach(t => {
+    t.date = date;
+    t.type = values.type;
+    t.amount = amount;
+  });
+  primary.notes = notes;
+  const ok = await saveState();
+  if(!ok){
+    state = previous;
+    render();
+    throw new Error('The edit could not be synchronized. Your previous transaction and linked entries were restored.');
+  }
+  render();
+  return true;
+}
+
+async function saveTransactionEdit(id){
+  const button = document.getElementById('saveTransactionEditBtn');
+  if(button){ button.disabled = true; button.textContent = 'Saving…'; }
+  try{
+    await applyTransactionEdit(id, {
+      date:document.getElementById('editTxDate')?.value,
+      type:document.getElementById('editTxType')?.value,
+      amount:document.getElementById('editTxAmount')?.value,
+      notes:document.getElementById('editTxNotes')?.value
+    });
+    closeTransactionEditor();
+    alert('Transaction updated successfully.');
+  }catch(e){
+    if(button){ button.disabled = false; button.textContent = 'Save changes'; }
+    alert(e?.message || 'The transaction could not be updated.');
+  }
+}
+
 async function deleteTransaction(id){
   const tx = state.transactions.find(t => t.id === id);
   if(!tx) return;
@@ -2513,7 +2616,7 @@ function renderAccountPage(section, accountId, subLedger){
         ${forClientCell}${sourceCell}
         <td>${escapeHtml(t.notes || '')}</td>
         <td class="num">${fmtSigned(fromPaise(runningPaise))}</td>
-        <td><button class="del-btn" title="Delete" onclick="deleteTransaction('${escapeJs(t.id)}')">&times;</button></td>
+        <td><button class="ghost small" type="button" title="Edit transaction" onclick="openTransactionEditor('${escapeJs(t.id)}')">Edit</button> <button class="del-btn" title="Delete" onclick="deleteTransaction('${escapeJs(t.id)}')">&times;</button></td>
       </tr>`;
     }).join('');
     return `<details class="account-date-group" ${isOpen ? 'open' : ''} ontoggle="accountDateExpanded['${escapeJs(key)}']=this.open;">
@@ -2849,7 +2952,7 @@ function renderAllEntries(){
         <td class="num" style="color:${t.type==='Credit'?'var(--credit)':'var(--debit)'}">${fmt(t.amount)}</td>
         <td>${escapeHtml(t.notes || '')}</td>
         <td style="font-size:11px;color:var(--muted);">${links.length ? escapeHtml(links.join(', ')) : '—'}</td>
-        <td><button class="del-btn" title="Delete" onclick="deleteTransaction('${escapeJs(t.id)}')">&times;</button></td>
+        <td><button class="ghost small" type="button" title="Edit transaction" onclick="openTransactionEditor('${escapeJs(t.id)}')">Edit</button> <button class="del-btn" title="Delete" onclick="deleteTransaction('${escapeJs(t.id)}')">&times;</button></td>
       </tr>`;
     }).join('');
 
