@@ -1346,6 +1346,20 @@ html,body{height:auto!important;min-height:100%!important;overflow:visible!impor
 #appRoot main.content{height:auto!important;max-height:none!important;overflow:visible!important}
 #appRoot .entry-section,#appRoot .entry-form{scroll-margin-top:calc(var(--site-header-height,0px) + 12px)}
 
+
+/* Let the Daily Entry grid grow to the full form height beneath the fixed ribbon */
+#appRoot .shell{
+  min-height:0!important;
+  height:auto!important;
+  grid-template-rows:max-content!important;
+  align-items:start!important;
+}
+#appRoot main.content{
+  min-height:max-content!important;
+  height:auto!important;
+  align-self:stretch!important;
+}
+
 </style>
 </head>
 <body>
