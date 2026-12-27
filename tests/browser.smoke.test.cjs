@@ -201,7 +201,45 @@ test('Site Ledger renders safely and remains usable across mobile, tablet and de
   // Changing Credit/Debit calls setEntryType(), which re-renders the form.
   // Set the intended types before entering values so the re-render cannot clear them.
   for (const sectionIndex of [1, 2, 3, 4]) {
-    await page.locator('.type-toggle').nth(sectionIndex).getByRole('button', { name: 'Debit' }).click();
+    const debitButton = page.locator('.type-toggle').nth(sectionIndex).getByRole('button', { name: 'Debit' });
+    try {
+      await debitButton.click();
+    } catch (error) {
+      const layout = await debitButton.evaluate(element => {
+        const ancestors = [];
+        let node = element;
+        while (node && ancestors.length < 12) {
+          const style = getComputedStyle(node);
+          const rect = node.getBoundingClientRect();
+          ancestors.push({
+            tag: node.tagName,
+            id: node.id || '',
+            className: typeof node.className === 'string' ? node.className : '',
+            position: style.position,
+            display: style.display,
+            overflowX: style.overflowX,
+            overflowY: style.overflowY,
+            height: Math.round(rect.height),
+            top: Math.round(rect.top),
+            bottom: Math.round(rect.bottom),
+            clientHeight: node.clientHeight,
+            scrollHeight: node.scrollHeight,
+            scrollTop: node.scrollTop
+          });
+          node = node.parentElement;
+        }
+        return {
+          viewport: { width: innerWidth, height: innerHeight, scrollY },
+          document: {
+            clientHeight: document.documentElement.clientHeight,
+            scrollHeight: document.documentElement.scrollHeight,
+            bodyScrollHeight: document.body.scrollHeight
+          },
+          ancestors
+        };
+      });
+      throw new Error(error.message + '\\nSupplier Debit layout diagnostics: ' + JSON.stringify(layout));
+    }
   }
   await page.locator('#de_date').fill('2026-12-26');
   await page.locator('#de_client_account').selectOption('client_1:project');
