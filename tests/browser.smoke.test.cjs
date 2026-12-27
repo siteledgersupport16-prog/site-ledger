@@ -221,7 +221,7 @@ test('Site Ledger renders safely and remains usable across mobile, tablet and de
     alerts: window.__alerts
   }));
   assert.equal(savedLedger.transactions.filter(tx => !tx.auto).length, 5, JSON.stringify(savedLedger));
-  assert.equal(savedLedger.transactions.filter(tx => tx.auto).length, 8);
+  assert.equal(savedLedger.transactions.filter(tx => tx.auto).length, 9);
   assert.equal(savedLedger.totals.credit, 10);
   assert.equal(savedLedger.totals.debit, 40);
   assert.equal(savedLedger.totals.balance, -30);
