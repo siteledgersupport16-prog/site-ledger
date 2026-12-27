@@ -4463,7 +4463,17 @@ function syncPinnedHeaderHeight(){
 })();
 
 function scrollPageToTop(){
-  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  let reduceMotion = false;
+  try{
+    if(typeof window.matchMedia === 'function'){
+      reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+  }catch(_){ /* Scrolling should still work when matchMedia is unavailable. */ }
+  try{
+    if(typeof window.scrollTo === 'function'){
+      window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+    }
+  }catch(_){ /* Scrolling is a non-critical UI enhancement. */ }
 }
 (function initScrollToTop(){
   const button=document.getElementById('scrollToTop');
