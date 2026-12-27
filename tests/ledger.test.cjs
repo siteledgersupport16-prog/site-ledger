@@ -971,3 +971,84 @@ test('cancelling primary transaction deletion leaves the ledger unchanged', asyn
   assert.deepEqual(after, initial);
 });
 
+test('editing a standalone transaction updates its values and keeps its identity', async () => {
+  const app = loadApplication();
+  const initial = {
+    accounts: { labour:[], material:[], supplier:[], client:[{id:'client_1',name:'QA Client'}] },
+    profile: { name:'', business:'', phone:'', address:'' },
+    transactions: [{
+      id:'credit_1', date:'2026-12-27', section:'client', accountId:'client_1',
+      subLedger:'project', type:'Credit', amount:1000, notes:'before',
+      linkGroupId:'group_credit', auto:false, createdAt:10
+    }]
+  };
+  vm.runInContext('state = ' + JSON.stringify(initial) + '; saveState = async () => true; render = () => {};', app);
+
+  await app.applyTransactionEdit('credit_1', {
+    date:'2026-12-28', type:'Debit', amount:'300.50', notes:'corrected note'
+  });
+  const after = JSON.parse(vm.runInContext('JSON.stringify(state)', app));
+  assert.deepEqual(after.transactions[0], {
+    ...initial.transactions[0], date:'2026-12-28', type:'Debit',
+    amount:300.5, notes:'corrected note'
+  });
+});
+
+test('editing a linked primary updates every mirror atomically and preserves mirror notes', async () => {
+  const app = loadApplication();
+  const initial = baseLinkedState();
+  vm.runInContext('state = ' + JSON.stringify(initial) + '; saveState = async () => true; render = () => {};', app);
+
+  await app.applyTransactionEdit('primary_1', {
+    date:'2026-12-28', type:'Credit', amount:'125.75', notes:'edited primary'
+  });
+  const after = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+  assert.equal(after.length, 3);
+  after.forEach(tx => {
+    assert.equal(tx.date, '2026-12-28');
+    assert.equal(tx.type, 'Credit');
+    assert.equal(tx.amount, 125.75);
+  });
+  assert.equal(after.find(tx => tx.id === 'primary_1').notes, 'edited primary');
+  assert.equal(after.find(tx => tx.id === 'engineer_1').notes, initial.transactions.find(tx => tx.id === 'engineer_1').notes);
+  assert.equal(after.find(tx => tx.id === 'supplier_1').notes, initial.transactions.find(tx => tx.id === 'supplier_1').notes);
+  assert.equal(new Set(after.map(tx => tx.id)).size, 3);
+});
+
+test('editing from an automatic mirror resolves and updates its original transaction group', async () => {
+  const app = loadApplication();
+  const initial = baseLinkedState();
+  vm.runInContext('state = ' + JSON.stringify(initial) + '; saveState = async () => true; render = () => {};', app);
+
+  await app.applyTransactionEdit('engineer_1', {
+    date:'2026-12-29', type:'Debit', amount:'90', notes:'updated from mirror'
+  });
+  const after = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+  assert.ok(after.every(tx => tx.date === '2026-12-29' && tx.type === 'Debit' && tx.amount === 90));
+  assert.equal(after.find(tx => tx.id === 'primary_1').notes, 'updated from mirror');
+});
+
+test('invalid transaction edits are rejected without changing the ledger', async () => {
+  const app = loadApplication();
+  const initial = baseLinkedState();
+  vm.runInContext('state = ' + JSON.stringify(initial) + '; saveState = async () => true; render = () => {};', app);
+
+  await assert.rejects(
+    app.applyTransactionEdit('primary_1', {date:'2026-02-30', type:'Debit', amount:'0', notes:'bad'}),
+    /valid transaction date/
+  );
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(state)', app)), initial);
+});
+
+test('failed transaction edit sync restores the complete previous linked group', async () => {
+  const app = loadApplication();
+  const initial = baseLinkedState();
+  vm.runInContext('state = ' + JSON.stringify(initial) + '; saveState = async () => false; render = () => {};', app);
+
+  await assert.rejects(
+    app.applyTransactionEdit('primary_1', {date:'2026-12-28', type:'Debit', amount:'125', notes:'should roll back'}),
+    /could not be synchronized/
+  );
+  assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(state)', app)), initial);
+});
+
