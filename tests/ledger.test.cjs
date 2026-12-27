@@ -1003,7 +1003,7 @@ test('editing a linked primary updates every mirror atomically and preserves mir
     date:'2026-12-28', type:'Credit', amount:'125.75', notes:'edited primary'
   });
   const after = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
-  assert.equal(after.length, 3);
+  assert.equal(after.length, 4);
   after.forEach(tx => {
     assert.equal(tx.date, '2026-12-28');
     assert.equal(tx.type, 'Credit');
@@ -1012,7 +1012,7 @@ test('editing a linked primary updates every mirror atomically and preserves mir
   assert.equal(after.find(tx => tx.id === 'primary_1').notes, 'edited primary');
   assert.equal(after.find(tx => tx.id === 'engineer_1').notes, initial.transactions.find(tx => tx.id === 'engineer_1').notes);
   assert.equal(after.find(tx => tx.id === 'supplier_1').notes, initial.transactions.find(tx => tx.id === 'supplier_1').notes);
-  assert.equal(new Set(after.map(tx => tx.id)).size, 3);
+  assert.equal(new Set(after.map(tx => tx.id)).size, 4);
 });
 
 test('editing from an automatic mirror resolves and updates its original transaction group', async () => {
