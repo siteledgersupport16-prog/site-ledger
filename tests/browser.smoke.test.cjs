@@ -124,7 +124,7 @@ test('Site Ledger renders safely and remains usable across mobile, tablet and de
         '  },',
         '  writeFile: (book, filename) => window.__xlsxExports.push({ filename, book: JSON.parse(JSON.stringify(book)) })',
         '};'
-      ].join('\\n')
+      ].join('\n')
     })
   );
   await page.route('https://fonts.googleapis.com/**', route => route.abort());
