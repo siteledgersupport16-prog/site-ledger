@@ -943,7 +943,11 @@ function normalizeStateShape(data){
           ? ['engineer','client','supplier']
           : primary.section === 'supplier'
             ? ['engineer','client']
-            : [];
+            : primary.section === 'engineer'
+              ? ['client']
+              : primary.section === 'client'
+                ? ['engineer']
+                : [];
       if(!allowed.includes(t.section)){
         throw new Error(`Invalid linked destination for transaction: ${t.id}`);
       }
@@ -2052,11 +2056,24 @@ async function saveDailyEntry(){
     // --- CLIENT block (direct entry into whichever ledger was selected) ---
     if(clientSel && clientAmt !== null){
       const [cid, csub] = clientSel.split(':');
+      const lg = uid('lg');
+      const notes = document.getElementById('de_client_notes').value.trim();
       state.transactions.push({
         id: uid('t'), date, section:'client', accountId:cid, subLedger:csub,
-        type: pendingClientType, amount:clientAmt, notes:document.getElementById('de_client_notes').value.trim(),
-        linkGroupId:uid('lg'), auto:false, createdAt:createdAt++
+        type: pendingClientType, amount:clientAmt, notes,
+        linkGroupId:lg, auto:false, createdAt:createdAt++
       });
+      // Every Client entry (Credit or Debit) must also appear in the
+      // main Engineer ledger as a linked mirror, with the source account
+      // identified in the Engineer notes when no note was entered.
+      {
+        state.transactions.push({
+          id:uid('t'), date, section:'engineer', accountId:null, subLedger:null,
+          type:pendingClientType, amount:clientAmt,
+          notes:notes || ('Client: ' + accountName('client', cid)),
+          linkGroupId:lg, auto:true, createdAt:createdAt++
+        });
+      }
       savedCount++;
     }
 
@@ -2101,7 +2118,14 @@ async function saveDailyEntry(){
 
     // --- ENGINEER block ---
     if(engineerAmt !== null){
-      state.transactions.push({ id:uid('t'), date, section:'engineer', accountId:null, subLedger:null, type:pendingEngineerType, amount:engineerAmt, notes:document.getElementById('de_engineer_notes').value.trim(), linkGroupId:uid('lg'), auto:false, createdAt:createdAt++ });
+      const lg = uid('lg');
+      const notes = document.getElementById('de_engineer_notes').value.trim();
+      state.transactions.push({ id:uid('t'), date, section:'engineer', accountId:null, subLedger:null, type:pendingEngineerType, amount:engineerAmt, notes, linkGroupId:lg, auto:false, createdAt:createdAt++ });
+      // When a client's Engineer Selavu ledger is selected, mirror the
+      // Engineer receipt/expense there as part of the same real transaction.
+      if(sharedClientId && sharedClientSub === 'project'){
+        state.transactions.push({ id:uid('t'), date, section:'client', accountId:sharedClientId, subLedger:'project', type:pendingEngineerType, amount:engineerAmt, notes:notes || 'Engineer: Direct entry', linkGroupId:lg, auto:true, createdAt:createdAt++ });
+      }
       savedCount++;
     }
 
@@ -2544,8 +2568,9 @@ function renderDailyEntry(){
 
     ${block('client', 'Client', 'Client account', clientDropdownOptions, pendingClientType)}
     <p style="font-size:12px; color:var(--muted); margin:-14px 0 20px; max-width:640px;">
-      ℹ Pick a client above and it automatically links <strong>everything you fill in below</strong>
-      (Labour, Material, Supplier) to that client's project — no need to select it again in each section.
+      ℹ Pick the client's <strong>Engineer Selavu</strong> account above to link entries below
+      (Labour, Material, Supplier and Engineer) to that project automatically. Engineer receipts and expenses
+      will also appear in the selected client's Engineer Selavu account as linked entries.
       Leave it blank if today's Labour/Material/Supplier entries aren't tied to any one client.
     </p>
 
@@ -2554,7 +2579,7 @@ function renderDailyEntry(){
     ${block('supplier', 'Supplier', 'Supplier', supplierOptions, pendingSupplierType, engineerNote)}
 
     <div class="entry-form" style="margin-bottom:20px;">
-      <div style="font-family:'Zilla Slab', serif; font-weight:700; font-size:16px; margin-bottom:12px;">Engineer (personal / office expense)</div>
+      <div style="font-family:'Zilla Slab', serif; font-weight:700; font-size:16px; margin-bottom:12px;">Engineer (personal / office expense or client payment)</div>
       <div class="row" style="margin-bottom:0;">
         <div class="field"><label>Type</label>${typeToggleHTML('engineer', pendingEngineerType)}</div>
         <div class="field"><label>Amount</label><input type="number" id="de_engineer_amount" min="0" step="0.01" placeholder="0.00"></div>
@@ -2590,7 +2615,7 @@ function renderAccountPage(section, accountId, subLedger){
     + `<option value="all" ${dateFilter==='all'?'selected':''}>All dates</option>`;
 
   const dates = [...new Set(visibleTx.map(t => t.date))].sort().reverse();
-  const extraHeader = showForClient ? '<th>For client</th>' : (showSource ? '<th>Spent on</th>' : '');
+  const extraHeader = showForClient ? '<th>For client</th>' : (showSource ? '<th>Source / Account</th>' : '');
 
   const renderDateGroup = date => {
     const tx = visibleTx.filter(t => t.date === date).sort(compareTransactions);

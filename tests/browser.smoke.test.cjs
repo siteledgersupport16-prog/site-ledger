@@ -221,7 +221,7 @@ test('Site Ledger renders safely and remains usable across mobile, tablet and de
     alerts: window.__alerts
   }));
   assert.equal(savedLedger.transactions.filter(tx => !tx.auto).length, 5, JSON.stringify(savedLedger));
-  assert.equal(savedLedger.transactions.filter(tx => tx.auto).length, 6);
+  assert.equal(savedLedger.transactions.filter(tx => tx.auto).length, 8);
   assert.equal(savedLedger.totals.credit, 10);
   assert.equal(savedLedger.totals.debit, 40);
   assert.equal(savedLedger.totals.balance, -30);
@@ -269,7 +269,7 @@ test('Site Ledger renders safely and remains usable across mobile, tablet and de
   // The form selected the Client's project sub-ledger, not the client sub-ledger.
   assert.equal(summaryState.clientClient.credit, 0);
   assert.equal(summaryState.clientProject.credit, 10);
-  assert.equal(summaryState.clientProject.debit, 20);
+  assert.equal(summaryState.clientProject.debit, 30);
 
   // Account creation rejects duplicate names without adding a second account.
   await page.evaluate(() => { document.getElementById('add_labour').closest('details').open = true; });
