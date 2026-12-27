@@ -945,7 +945,9 @@ function normalizeStateShape(data){
             ? ['engineer','client']
             : primary.section === 'engineer'
               ? ['client']
-              : [];
+              : primary.section === 'client' && primary.type === 'Credit'
+                ? ['engineer']
+                : [];
       if(!allowed.includes(t.section)){
         throw new Error(`Invalid linked destination for transaction: ${t.id}`);
       }
@@ -2054,11 +2056,24 @@ async function saveDailyEntry(){
     // --- CLIENT block (direct entry into whichever ledger was selected) ---
     if(clientSel && clientAmt !== null){
       const [cid, csub] = clientSel.split(':');
+      const lg = uid('lg');
+      const notes = document.getElementById('de_client_notes').value.trim();
       state.transactions.push({
         id: uid('t'), date, section:'client', accountId:cid, subLedger:csub,
-        type: pendingClientType, amount:clientAmt, notes:document.getElementById('de_client_notes').value.trim(),
-        linkGroupId:uid('lg'), auto:false, createdAt:createdAt++
+        type: pendingClientType, amount:clientAmt, notes,
+        linkGroupId:lg, auto:false, createdAt:createdAt++
       });
+      // Client credits are real receipts for the business and must also appear
+      // in the main Engineer ledger as a linked mirror. Debits retain the
+      // existing Client-only behaviour.
+      if(pendingClientType === 'Credit'){
+        state.transactions.push({
+          id:uid('t'), date, section:'engineer', accountId:null, subLedger:null,
+          type:pendingClientType, amount:clientAmt,
+          notes:notes || ('Client: ' + accountName('client', cid)),
+          linkGroupId:lg, auto:true, createdAt:createdAt++
+        });
+      }
       savedCount++;
     }
 
@@ -2600,7 +2615,7 @@ function renderAccountPage(section, accountId, subLedger){
     + `<option value="all" ${dateFilter==='all'?'selected':''}>All dates</option>`;
 
   const dates = [...new Set(visibleTx.map(t => t.date))].sort().reverse();
-  const extraHeader = showForClient ? '<th>For client</th>' : (showSource ? '<th>Spent on</th>' : '');
+  const extraHeader = showForClient ? '<th>For client</th>' : (showSource ? '<th>Source / Account</th>' : '');
 
   const renderDateGroup = date => {
     const tx = visibleTx.filter(t => t.date === date).sort(compareTransactions);
