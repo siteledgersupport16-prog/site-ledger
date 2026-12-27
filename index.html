@@ -885,6 +885,219 @@
     .account-filter{grid-column:1/-1}
   }
 
+
+/* COMPLETE MODERN APPLICATION REDESIGN — visual layer only */
+:root{
+ --ink:#142B20;--ink-soft:#314C3D;--paper:#F4F7F5;--paper-raised:#FFFFFF;
+ --line:#D9E3DC;--line-strong:#B9C9BE;--credit:#087443;--debit:#B42318;
+ --accent:#087443;--accent-dark:#075B3A;--muted:#65756B;--danger:#B42318;
+ --link:#176BBA;--radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#F3F6F4;color:#17251E;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14px}
+#appRoot{min-height:100vh;background:#F3F6F4}
+header.topbar{
+ min-height:82px;padding:12px 22px;background:linear-gradient(105deg,#075B3A 0%,#087A4B 100%);
+ display:flex;align-items:center;justify-content:space-between;gap:20px;border:0;
+ box-shadow:0 2px 12px rgba(7,48,29,.16);position:relative;z-index:4
+}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:260px}
+.brand .mark{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:24px;font-weight:800;letter-spacing:-.7px;color:#fff}
+.brand .sub{font-family:inherit;font-size:12px;font-weight:700;color:#E2F2E8;letter-spacing:.35px}
+#syncStatus{font-size:11px!important;color:#BFE7CE!important}
+header.topbar>div:last-child{gap:14px!important;align-items:center}
+.stats{display:flex;gap:10px;align-items:center}
+.stat{min-width:128px;padding:8px 12px;background:#fff;border:1px solid #DCE9E0;border-radius:11px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.stat .label{font-size:10px;font-weight:800;letter-spacing:.55px;color:#52645A}
+.stat .value{font-family:"IBM Plex Mono",Consolas,monospace;font-size:21px;line-height:1.35;font-weight:800;color:#142B20;white-space:nowrap}
+.stat.credit .value{color:#087443}.stat.debit .value{color:#B42318}.stat.balance .value{color:#142B20}
+.user-badge{display:flex;align-items:center;gap:9px;color:white;white-space:nowrap}
+.user-badge .uname{color:#fff;font-weight:650;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.user-badge button{background:transparent!important;color:#fff!important;border:1px solid #83B99A!important;border-radius:8px;padding:7px 11px}
+.excel-ribbon{background:#fff;border:0;border-bottom:1px solid #D8E2DC;box-shadow:0 2px 6px rgba(18,52,34,.035)}
+.excel-ribbon-row{display:flex;align-items:center;gap:9px;padding:7px 16px}
+.excel-ribbon-tabs{gap:5px;padding:0 16px;border-bottom:1px solid #E1E8E3}
+.excel-ribbon-tabs button{
+ appearance:none;background:transparent!important;color:#344B3D!important;border:0!important;
+ border-bottom:3px solid transparent!important;border-radius:0!important;min-height:48px;
+ padding:12px 19px;font-family:inherit;font-size:14px;font-weight:700;box-shadow:none!important
+}
+.excel-ribbon-tabs button:hover{background:#F2F7F4!important;color:#075B3A!important}
+.excel-ribbon-tabs button.active{background:#E7F4EC!important;color:#075B3A!important;border-bottom-color:#087443!important}
+.excel-ribbon-row:not(.excel-ribbon-tabs){min-height:54px;padding:7px 16px;gap:9px}
+.excel-group{display:flex;align-items:center;gap:7px}
+.excel-ribbon-sep{height:28px;border-left:1px solid #DCE5DF;margin:0 3px}
+.excel-group-title{font-size:9px;letter-spacing:1px;color:#829188;font-weight:800;text-transform:uppercase;margin-left:4px}
+.excel-tool,button{font-family:inherit;border-radius:8px;font-weight:650;transition:background .15s,border-color .15s,transform .15s}
+.excel-tool{min-height:38px;padding:8px 13px;background:#fff!important;color:#263D31!important;border:1px solid #CAD7CF!important;box-shadow:none!important}
+.excel-tool.primary{background:#087443!important;color:#fff!important;border-color:#087443!important}
+.excel-tool:hover{background:#EDF6F0!important;border-color:#9BB9A5!important}
+.excel-tool.primary:hover{background:#075B3A!important}
+.formula-bar{display:none!important}
+.shell{display:grid;grid-template-columns:292px minmax(0,1fr);min-height:calc(100vh - 190px);background:#F4F7F5;align-items:stretch}
+nav.sidebar{width:auto;max-width:none;min-width:0;background:#FAFCFB;border-right:1px solid #D8E2DC;padding:12px 0 22px;overflow-y:auto}
+.account-search{padding:0 12px 12px;background:transparent}
+.account-search input{width:100%;height:42px;padding:9px 12px;border:1px solid #C8D6CD;border-radius:9px;background:#fff;font-size:13px}
+.workbook-pane-title{height:auto;min-height:42px;padding:10px 14px;background:#EAF4EE;color:#315642;border-top:1px solid #E1EAE4;border-bottom:1px solid #D9E5DD;font-size:10px;font-weight:800;letter-spacing:.65px}
+.workbook-pane-title span:last-child{font-size:11px;font-weight:550;letter-spacing:0;text-transform:none;color:#718078}
+.nav-top{padding:8px 0 12px;border-bottom:1px solid #E1E8E3}
+.nav-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:#24392D;font-size:13px;font-weight:550;cursor:pointer;border-left:4px solid transparent;transition:background .15s}
+.nav-item:hover{background:#EFF6F1}
+.nav-item.active{background:#E0F2E7;color:#075B3A;border-left-color:#087443;font-weight:750}
+.nav-item .bal{font-family:"IBM Plex Mono",Consolas,monospace;font-size:11px;font-weight:700;white-space:nowrap}
+.section-group{border-bottom:1px solid #E3EAE5}
+.section-group>summary.section-head{padding:12px 14px;background:#F5F8F6;color:#2D4B39;font-size:12px;font-weight:800;letter-spacing:.3px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.section-group>summary.section-head::-webkit-details-marker{display:none}
+.section-group>summary.section-head:hover{background:#EAF3ED}
+.section-body{padding:3px 0 7px}
+.section-body .nav-item{padding:8px 12px 8px 25px;font-size:12px}
+.add-account-row{display:flex;gap:6px;padding:6px 12px 10px}
+.add-account-row input{min-width:0;flex:1;height:32px;border:1px solid #D1DDD5;border-radius:7px;padding:6px 8px}
+.add-account-row button{width:34px;min-height:32px;padding:0}
+main.content{min-width:0;max-width:none;padding:22px 24px 42px;background:#F4F7F5;overflow-x:auto}
+button{min-height:36px}
+button:not(.ghost):not(.del-btn):not(.small){background:#087443;color:#fff;border:1px solid #087443}
+button:not(.ghost):not(.del-btn):not(.small):hover{background:#075B3A}
+button.ghost{background:#fff!important;color:#263D31!important;border:1px solid #C6D4CB!important;box-shadow:none}
+button.ghost:hover{background:#EDF5F0!important;border-color:#9BB9A5!important}
+input,select,textarea{border:1px solid #BECFC4;border-radius:8px;background:#fff;color:#17251E;min-height:40px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(23,107,186,.15);border-color:#3983B8}
+.page-title,h1.page-title{margin:0 0 17px;padding:17px 20px;background:#E7F4EC;border:1px solid #C9E0D1;border-radius:12px;color:#142F20;font-size:23px;font-weight:800;letter-spacing:-.35px}
+.section-title{margin:24px 0 12px;color:#183D29;font-size:17px;font-weight:800}
+.daily-entry-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;margin:0 0 18px;background:linear-gradient(110deg,#E8F5ED,#F4FAF6);border:1px solid #CBE1D2;border-radius:13px}
+.daily-entry-heading h1{margin:3px 0 4px;color:#142F20;font-size:25px;font-weight:800;letter-spacing:-.5px}
+.daily-entry-heading p{margin:0;color:#5B7063;font-size:13px}
+.page-eyebrow{font-size:10px;letter-spacing:1px;color:#087443;font-weight:850}
+.daily-entry-date{min-width:195px;margin:0}
+.daily-entry-date label{font-size:10px;color:#496253;font-weight:800;letter-spacing:.65px}
+.daily-entry-date input{width:100%;height:42px}
+.entry-form{background:#fff;border:1px solid #D7E3DB;border-radius:12px;padding:0;box-shadow:0 2px 9px rgba(20,55,35,.045);overflow:hidden}
+.entry-section-card{margin:0 0 15px}
+.entry-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#E8F3EA;border-bottom:1px solid #D3E2D8;color:#17432C;font-size:15px;font-weight:800}
+.entry-section-caption{font-size:9px;letter-spacing:.8px;color:#688071;font-weight:800}
+.entry-form .row{display:flex;align-items:flex-end;gap:13px;padding:16px;margin:0}
+.entry-form .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.entry-form .field label{font-size:10px;letter-spacing:.65px;color:#52675A;font-weight:800;text-transform:uppercase}
+.entry-form .field input,.entry-form .field select{width:100%;min-width:0;min-height:42px;padding:8px 11px}
+.type-toggle{display:flex;gap:0}
+.type-toggle button{min-width:70px;min-height:42px;padding:8px 13px;border:1px solid #C4D2C9;background:#fff;color:#30483A}
+.type-toggle button.active.credit{background:#087443!important;color:#fff!important;border-color:#087443!important}
+.type-toggle button.active.debit{background:#B42318!important;color:#fff!important;border-color:#B42318!important}
+.type-toggle button:not(.active){background:#fff!important;color:#344A3B!important}
+.client-link-help{background:#EAF4FC;border:1px solid #D5E8F7;border-left:4px solid #3284BD;border-radius:0 9px 9px 0;padding:11px 14px;margin:0 0 15px!important;color:#31536D;font-size:12px;line-height:1.55;max-width:none}
+.link-box{margin:0 16px 15px!important;padding:13px;background:#F7FAF8;border:1px solid #E0E9E3;border-radius:9px}
+.link-title{font-size:10px;letter-spacing:.55px;color:#52675A;font-weight:800;margin-bottom:9px}
+.entry-save-area{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}
+.entry-save-area button{padding:12px 24px;min-height:44px;font-size:14px}
+.entry-save-area p{margin:0;color:#65756B;font-size:12px}
+.account-hero{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px 24px;background:linear-gradient(110deg,#E4F3EA,#F2F8F4);border:1px solid #C8DFD0;border-radius:13px;margin-bottom:15px}
+.account-kind{display:inline-flex;padding:5px 9px;background:#087443;color:#fff;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.55px}
+.account-hero h1{margin:9px 0 3px;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:25px;font-weight:800;color:#142F20}
+.account-hero p{margin:0;color:#5D7165;font-size:13px}
+.account-hero-balance{min-width:250px;padding-left:24px;border-left:1px solid #BCD2C3;text-align:right;display:flex;flex-direction:column;gap:4px}
+.account-hero-balance strong{font-family:"IBM Plex Mono",Consolas,monospace;font-size:34px;color:#075B3A;white-space:nowrap}
+.account-hero-balance span{font-size:12px;color:#53685B}
+.page-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:15px 0}
+.page-stat{display:flex;align-items:center;gap:13px;padding:15px 17px;background:#fff;border:1px solid #D8E3DC;border-radius:11px;box-shadow:0 2px 7px rgba(20,55,35,.04)}
+.page-stat .label{font-size:10px;color:#5A6D61;font-weight:800;letter-spacing:.55px}
+.page-stat .value{font-family:"IBM Plex Mono",Consolas,monospace;font-size:21px;font-weight:800;color:#142F20}
+.metric-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:10px;background:#E1F3E8;color:#087443;font-size:23px;font-weight:800}
+.page-stat.debit .metric-icon{background:#FCE9E8;color:#B42318}
+.page-stat.balance .metric-icon{background:#E8F1FC;color:#176BBA}
+.period-note{display:flex;align-items:center;gap:9px;margin:12px 0 15px;padding:10px 13px;background:#EAF4FC;border:1px solid #D7E8F6;border-radius:9px;color:#31536D;font-size:12px;line-height:1.5}
+.period-info-icon{display:grid;place-items:center;flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:#2780BD;color:#fff;font-weight:800}
+.account-toolbar,.summary-actions,.all-entries-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.account-filter{display:flex;flex-direction:column;gap:5px;min-width:185px}
+.account-filter label,.all-entries-toolbar label{font-size:10px;color:#586D60;font-weight:800;letter-spacing:.6px}
+.account-filter select,.all-entries-toolbar select{height:39px;padding:7px 10px}
+.table-wrap{width:100%;overflow:auto;border:1px solid #D4E0D8;border-radius:10px;background:#fff}
+table.ledger{width:100%;border-collapse:separate;border-spacing:0;min-width:700px;background:#fff}
+table.ledger thead th{position:sticky;top:0;background:#075B3A;color:#fff;padding:12px 13px;border:0;border-bottom:1px solid #2B7954;font-size:12px;font-weight:750;text-align:left;white-space:nowrap}
+table.ledger tbody td{padding:11px 13px;border-bottom:1px solid #E2E9E4;color:#25392D;font-size:13px}
+table.ledger tbody tr:nth-child(even) td{background:#F7FAF8}
+table.ledger tbody tr:hover td{background:#EDF6F0}
+table.ledger tbody tr:last-child td{border-bottom:0}
+.pill{display:inline-flex;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:800}
+.pill.credit{background:#DDF3E6;color:#087443}.pill.debit{background:#FCE6E4;color:#B42318}
+.account-date-group,.all-entry-date{margin:0 0 12px;background:#fff;border:1px solid #D8E3DC;border-radius:10px;overflow:hidden}
+.account-date-group>summary,.all-entry-date>summary{display:flex;align-items:center;gap:12px;padding:13px 15px;background:#F8FBF9;cursor:pointer;list-style:none}
+.account-date-group>summary::-webkit-details-marker,.all-entry-date>summary::-webkit-details-marker{display:none}
+.account-date-group>summary:hover,.all-entry-date>summary:hover{background:#EFF6F1}
+.account-date-title,.all-entry-date-title{font-weight:800;color:#1C3D2A}
+.account-date-meta,.all-entry-date-meta{font-size:11px;color:#6B7A71}
+.account-date-totals,.all-entry-date-totals{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto;font-size:11px;font-weight:700}
+.account-date-body,.all-entry-date-body{padding:0 12px 12px}
+.empty-state,.account-date-empty,.all-entry-date-empty{padding:26px;text-align:center;color:#718078;background:#FAFCFB;border:1px dashed #D5E0D8;border-radius:9px}
+.profile-form{max-width:760px;background:#fff;border:1px solid #D8E3DC;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(20,55,35,.04)}
+.profile-form .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.profile-form .field label{font-size:11px;font-weight:800;color:#52675A;text-transform:uppercase;letter-spacing:.45px}
+.profile-form .field input{width:100%;padding:9px 11px}
+.bottom-statusbar{display:flex;justify-content:space-between;gap:12px;padding:8px 15px;background:#EAF3ED;color:#52675A;border-top:1px solid #D7E2DA;font-size:11px}
+.bottom-statusbar .status-right{display:flex;gap:14px}
+.sheet-tabs{display:none!important}
+@media(max-width:1050px){
+ header.topbar{align-items:flex-start;flex-direction:column;gap:10px}
+ header.topbar>div:last-child{width:100%;justify-content:space-between}
+ .shell{grid-template-columns:255px minmax(0,1fr)}
+ main.content{padding:17px}
+}
+@media(max-width:760px){
+ .shell{display:flex;flex-direction:column;min-height:0}
+ nav.sidebar{width:100%;max-height:250px;border-right:0;border-bottom:1px solid #D8E2DC}
+ main.content{padding:13px 11px 30px}
+ header.topbar{padding:12px}
+ .brand{min-width:0;gap:8px}
+ .brand .mark{font-size:21px}
+ .brand .sub{font-size:10px}
+ header.topbar>div:last-child{align-items:flex-start;gap:8px!important}
+ .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex:1}
+ .stat{min-width:0;padding:6px 3px;border-radius:8px}
+ .stat .label{font-size:8px;letter-spacing:0}
+ .stat .value{font-size:clamp(10px,3.1vw,15px);white-space:nowrap}
+ .user-badge{gap:5px;max-width:115px;flex-wrap:wrap}
+ .user-badge .uname{font-size:10px;max-width:75px}
+ .excel-ribbon-row{padding:5px 8px;gap:5px;overflow-x:auto}
+ .excel-ribbon-tabs{gap:2px}
+ .excel-ribbon-tabs button{min-height:43px;padding:10px 12px;font-size:12px;white-space:nowrap}
+ .excel-tool{padding:7px 9px;font-size:11px;white-space:nowrap}
+ .excel-ribbon-sep{height:22px}
+ .daily-entry-heading{align-items:stretch;flex-direction:column;padding:14px;gap:12px}
+ .daily-entry-heading h1{font-size:22px}
+ .daily-entry-date{width:100%;max-width:none;min-width:0}
+ .entry-form .row,.entry-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:12px}
+ .entry-form .field{width:100%;min-width:0!important}
+ .entry-form .field[style*="flex:1"]{grid-column:1/-1}
+ .entry-form .field input,.entry-form .field select{font-size:13px}
+ .type-toggle button{min-width:0;flex:1;padding:8px 6px}
+ .entry-section-heading{padding:10px 12px}
+ .entry-save-area{align-items:stretch;flex-direction:column}
+ .entry-save-area button{width:100%}
+ .account-hero{align-items:flex-start;flex-direction:column;padding:16px;gap:12px}
+ .account-hero-balance{width:100%;min-width:0;padding:11px 0 0;border-left:0;border-top:1px solid #BCD2C3;text-align:left}
+ .account-hero-balance strong{font-size:27px}
+ .page-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .page-stat{display:block;padding:9px 7px}
+ .metric-icon{width:30px;height:30px;margin-bottom:6px;font-size:17px}
+ .page-stat .label{font-size:8px;letter-spacing:0}
+ .page-stat .value{font-size:clamp(10px,3vw,14px);overflow-wrap:anywhere}
+ .account-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .account-filter{grid-column:1/-1}
+ .account-toolbar button{min-width:0;font-size:11px;padding:8px 6px}
+ .account-date-group>summary,.all-entry-date>summary{align-items:flex-start;flex-wrap:wrap;gap:7px}
+ .account-date-totals,.all-entry-date-totals{width:100%;margin-left:25px;gap:8px}
+ .bottom-statusbar{font-size:9px;padding:7px 9px}
+}
+@media(max-width:390px){
+ .brand .sub{font-size:9px}
+ .user-badge{max-width:88px}
+ .user-badge button{font-size:10px;padding:5px 7px}
+ .excel-ribbon-tabs button{padding:9px 10px}
+ .entry-form .row,.entry-fields{grid-template-columns:minmax(0,1fr)}
+ .entry-form .field[style*="flex:1"]{grid-column:auto}
+ .page-stats{gap:4px}
+ .page-stat{padding:7px 5px}
+}
+
 </style>
 </head>
 <body>
@@ -947,7 +1160,7 @@
       <button class="excel-tool" onclick="goTo('summary')">⌂ Home</button>
       <button class="excel-tool" onclick="goTo('all')">☷ Ledger</button>
     </div>
-    <div class="excel-group-title">Workbook</div>
+    <div class="excel-group-title">TOOLS</div>
   </div>
   <div class="formula-bar">
     <div class="name-box" id="excelNameBox">A1</div>
@@ -964,7 +1177,7 @@
 <div id="sheetTabs" class="sheet-tabs"></div>
 <div class="bottom-statusbar">
   <div class="status-left"><span id="excelStatusView">Ready</span><span id="excelStatusFilter">All dates</span></div>
-  <div class="status-right"><span>Site Ledger Workbook</span><span>Excel-style view</span></div>
+  <div class="status-right"><span>Site Ledger</span><span>Accounts register</span></div>
 </div>
 
 <div id="printArea"></div>
@@ -2892,7 +3105,7 @@ function renderSidebar(){
   const sb = document.getElementById('sidebar');
 
   let html = `<div class="account-search"><input id="accountSearch" type="search" placeholder="⌕  Search accounts…" oninput="filterSidebarAccounts(this.value)" aria-label="Search accounts"></div>
-  <div class="workbook-pane-title"><span>WORKBOOK</span><span>${currentUser ? escapeHtml(currentUser.displayName || currentUser.email || 'Ledger') : 'Ledger'}</span></div>
+  <div class="workbook-pane-title"><span>YOUR ACCOUNTS</span><span>${currentUser ? escapeHtml(currentUser.displayName || currentUser.email || 'Ledger') : 'Ledger'}</span></div>
   <div class="nav-top">
     <div class="nav-item ${activeView==='entry'?'active':''}" onclick="goTo('entry')">🖊 &nbsp;Daily Entry</div>
     <div class="nav-item ${activeView==='summary'?'active':''}" onclick="goTo('summary')">📊 &nbsp;Summary</div>
