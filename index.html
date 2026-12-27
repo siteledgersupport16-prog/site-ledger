@@ -1260,6 +1260,34 @@ body[data-theme="purple"] .bottom-statusbar{background:#F2ECFA;border-color:#E0D
 
 
 .ui-icon{width:17px;height:17px;flex:0 0 17px;display:inline-block;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ui-icon.logo-icon{width:30px;height:30px;flex-basis:30px;stroke-width:2.2}.brand-mark{display:inline-flex;align-items:center;gap:9px}.nav-item .nav-label,.section-head .section-label,.workbook-title-label{display:inline-flex;align-items:center;gap:8px;min-width:0}.nav-top .nav-item{justify-content:flex-start}.excel-ribbon-tabs button,.excel-tool{display:inline-flex;align-items:center;gap:7px}
+
+/* Slimmer global header and navigation ribbon */
+header.topbar{min-height:60px!important;padding:7px 18px!important;gap:13px!important}
+header.topbar .brand{gap:8px!important}
+header.topbar .brand .mark{font-size:20px!important;line-height:1.1}
+header.topbar .brand .ui-icon{width:25px;height:25px;flex-basis:25px}
+header.topbar .stat{min-width:104px;padding:5px 9px!important;border-radius:9px}
+header.topbar .stat .value{font-size:17px;line-height:1.15}
+header.topbar .stat .label{font-size:8px;line-height:1.1}
+header.topbar .user-badge{gap:6px!important}
+.excel-ribbon-tabs{min-height:37px!important;padding-top:0!important;padding-bottom:0!important}
+.excel-ribbon-tabs button{min-height:37px!important;padding:7px 14px!important;font-size:12px!important;line-height:1.15}
+.excel-ribbon-tabs button.active{border-bottom-width:2px!important}
+.excel-ribbon-row:not(.excel-ribbon-tabs){min-height:40px!important;padding:4px 12px!important;gap:7px!important}
+.excel-tool{min-height:31px!important;padding:5px 9px!important;font-size:11.5px!important;line-height:1.15}
+.excel-ribbon-sep{height:23px!important}
+@media(max-width:1050px){
+ header.topbar{min-height:56px!important;padding:6px 12px!important;gap:8px!important}
+ header.topbar .stat{min-width:88px;padding:4px 6px!important}
+ header.topbar .stat .value{font-size:15px}
+}
+@media(max-width:760px){
+ header.topbar{min-height:0!important;padding:7px 10px!important}
+ .excel-ribbon-tabs button{min-height:35px!important;padding:7px 9px!important;font-size:11px!important}
+ .excel-ribbon-row:not(.excel-ribbon-tabs){min-height:37px!important;padding:4px 7px!important}
+ .excel-tool{min-height:29px!important;padding:4px 7px!important;font-size:10px!important}
+}
+
 </style>
 </head>
 <body>
