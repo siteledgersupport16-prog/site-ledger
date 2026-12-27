@@ -3235,6 +3235,9 @@ function goTo(view){
   if(view !== activeView) dateFilter = todayStr();
   activeView = view;
   render();
+  // Page navigation should always start at the top, even when the user
+  // selects another view after scrolling far down the current page.
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 function setDateFilter(value){
   if(value !== 'all' && !isValidDateString(value)) return;
