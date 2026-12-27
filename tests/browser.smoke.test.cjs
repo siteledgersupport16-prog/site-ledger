@@ -230,7 +230,20 @@ test('Site Ledger renders safely and remains usable across mobile, tablet and de
   // remove its Engineer and client-project mirrors as one linked group.
   await page.evaluate(() => { goTo('all'); setDateFilter('all'); });
   const labourRow = page.locator('tr').filter({ hasText: 'Mason' }).first();
-  await labourRow.locator('.del-btn').click();
+  await labourRow.getByRole('button', { name: 'Edit' }).click();
+  await page.locator('#editTxAmount').fill('12');
+  await page.locator('#editTxNotes').fill('Edited browser QA labour');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await page.getByText('Transaction updated successfully.', { exact: true }).waitFor();
+  const editedGroup = await page.evaluate(() => state.transactions.filter(tx => tx.linkGroupId && state.transactions.some(primary => primary.id === tx.id && !primary.auto)));
+  const labourPrimary = editedGroup.find(tx => tx.section === 'labour' && !tx.auto);
+  assert.equal(labourPrimary.amount, 12);
+  assert.equal(labourPrimary.notes, 'Edited browser QA labour');
+  assert.ok(editedGroup.filter(tx => tx.linkGroupId === labourPrimary.linkGroupId).every(tx => tx.amount === 12));
+
+  // Deleting the edited linked primary must still remove the complete group.
+  const editedLabourRow = page.locator('tr').filter({ hasText: 'Mason' }).first();
+  await editedLabourRow.locator('.del-btn').click();
   const afterDelete = await page.evaluate(() => ({
     transactions: state.transactions,
     totals: overallTotals()
