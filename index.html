@@ -1301,6 +1301,12 @@ header.topbar .user-badge{gap:6px!important}
 @media(prefers-reduced-motion:reduce){#scrollToTop{transition:none}html:focus-within{scroll-behavior:auto}}
 @media print{.site-sticky-header,#scrollToTop{display:none!important}}
 
+
+/* Amount fields stay numeric but use manual typing without spinner controls */
+input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
 </style>
 </head>
 <body>
