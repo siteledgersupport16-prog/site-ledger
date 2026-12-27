@@ -1307,6 +1307,17 @@ input[type="number"]{-moz-appearance:textfield;appearance:textfield}
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 
+
+/* Clear, balanced Credit/Debit segmented selector */
+.type-toggle{display:inline-flex;align-items:stretch;gap:5px;padding:4px;background:#F3F6F4;border:1px solid #DCE6DF;border-radius:11px;overflow:visible}
+.type-toggle button{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1;min-width:82px;min-height:39px;padding:8px 13px;border:1px solid transparent!important;border-radius:8px!important;background:#fff!important;color:#344A3B!important;font-weight:700;transition:background .15s ease,border-color .15s ease,box-shadow .15s ease}
+.type-toggle button .type-toggle-icon{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.type-toggle button.active.credit{background:#E5F5EB!important;color:#126A3B!important;border-color:#24945A!important;box-shadow:0 1px 3px rgba(22,131,75,.10)}
+.type-toggle button.active.debit{background:#FCEBEC!important;color:#A52E2E!important;border-color:#D95B5B!important;box-shadow:0 1px 3px rgba(196,61,61,.10)}
+.type-toggle button:not(.active){background:#fff!important;color:#53645A!important;border-color:#E1E8E3!important}
+.type-toggle button:focus-visible{outline:2px solid #367F5A;outline-offset:2px}
+@media(max-width:760px){.type-toggle{width:100%;max-width:240px}.type-toggle button{min-width:0;min-height:39px;padding:7px 9px}}
+
 </style>
 </head>
 <body>
@@ -3410,8 +3421,8 @@ function setEntryType(block, type){
 
 function typeToggleHTML(block, current){
   return `<div class="type-toggle">
-    <button type="button" class="${current==='Credit'?'active credit':''}" onclick="setEntryType('${block}','Credit')">Credit</button>
-    <button type="button" class="${current==='Debit'?'active debit':''}" onclick="setEntryType('${block}','Debit')">Debit</button>
+    <button type="button" class="${current==='Credit'?'active credit':''}" onclick="setEntryType('${block}','Credit')"><svg class="type-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span>Credit</span></button>
+    <button type="button" class="${current==='Debit'?'active debit':''}" onclick="setEntryType('${block}','Debit')"><svg class="type-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M7 17h10V7"/></svg><span>Debit</span></button>
   </div>`;
 }
 
