@@ -3413,12 +3413,22 @@ function filterSidebarAccounts(query){
 /* ---------------- Daily Entry page ---------------- */
 
 function setEntryType(block, type){
+  // Preserve all current form selections and typed values when switching Credit/Debit.
+  const formValues = {};
+  document.querySelectorAll('#mainContent [id^="de_"]').forEach(control => {
+    if(control && control.id && ('value' in control)) formValues[control.id] = control.value;
+  });
   if(block === 'client') pendingClientType = type;
   else if(block === 'labour') pendingLabourType = type;
   else if(block === 'material') pendingMaterialType = type;
   else if(block === 'supplier') pendingSupplierType = type;
   else if(block === 'engineer') pendingEngineerType = type;
   renderDailyEntry();
+  Object.entries(formValues).forEach(([id, value]) => {
+    const control = document.getElementById(id);
+    if(control && 'value' in control) control.value = value;
+  });
+  handleClientLedgerSelection();
 }
 
 function typeToggleHTML(block, current){
