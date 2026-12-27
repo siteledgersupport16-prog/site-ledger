@@ -234,7 +234,7 @@ test('Site Ledger renders safely and remains usable across mobile, tablet and de
   await page.locator('#editTxAmount').fill('12');
   await page.locator('#editTxNotes').fill('Edited browser QA labour');
   await page.getByRole('button', { name: 'Save changes' }).click();
-  await page.getByText('Transaction updated successfully.', { exact: true }).waitFor();
+  await page.waitForFunction(() => !document.getElementById('transactionEditModal')?.classList.contains('open') && state.transactions.some(tx => tx.section === 'labour' && !tx.auto && tx.amount === 12 && tx.notes === 'Edited browser QA labour'));
   const editedGroup = await page.evaluate(() => state.transactions.filter(tx => tx.linkGroupId && state.transactions.some(primary => primary.id === tx.id && !primary.auto)));
   const labourPrimary = editedGroup.find(tx => tx.section === 'labour' && !tx.auto);
   assert.equal(labourPrimary.amount, 12);
