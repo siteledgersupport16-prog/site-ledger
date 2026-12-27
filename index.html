@@ -2873,9 +2873,12 @@ function setAccountDatesExpanded(section, accountId, subLedger, open){
 }
 
 function overallTotals(){
-  // Count only real/typed transactions. Automatic mirrors are ledger copies,
-  // not additional business cash movements.
-  return totalsFromTransactions(state.transactions.filter(t => !t.auto));
+  // Count only real/typed business transactions. Client Selavu is an
+  // independent client-only ledger and must not affect business-wide totals.
+  // Automatic mirrors are ledger copies, not additional business cash movements.
+  return totalsFromTransactions(state.transactions.filter(t =>
+    !t.auto && !(t.section === 'client' && t.subLedger === 'client')
+  ));
 }
 
 function sectionGrandTotal(section){
