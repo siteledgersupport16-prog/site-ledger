@@ -72,7 +72,7 @@ The client currently loads the full transaction collection for summaries and cro
 
 ## Hosting deployment
 
-The repository also includes a GitHub Pages deployment workflow. After the approved changes are merged to `main`, a push to `main` publishes only `index.html` to GitHub Pages. It does not deploy this QA branch. Before the first deployment, an administrator must open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+The repository includes a deliberately manual GitHub Pages deployment workflow. Merging a pull request or pushing to `main` does not publish the application. Deployment can be started only by explicitly running the workflow from the `main` branch in GitHub Actions; runs dispatched from other branches are blocked. The workflow publishes only `index.html`. Before the first deployment, an administrator must open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 
 Expected site address for this repository: `https://siteledgersupport16-prog.github.io/site-ledger/`. This URL is not active until Pages is enabled and a successful deployment completes. Add `siteledgersupport16-prog.github.io` to Firebase Authentication's authorized domains before Google Sign-In is tested on the hosted site.
 
@@ -106,5 +106,4 @@ npm test
 The suite runs the Node regression tests plus Firestore owner-isolation tests
 against the local Firebase Emulator Suite. It never connects to the production
 Firebase project. GitHub Actions runs the ledger, Firestore Emulator, and browser smoke suites
-on pushes to `main` and `qa/**`, and pull requests targeting `main`. The Pages
-workflow deploys only after a push to `main`.
+on pushes to `main` and `qa/**`, and pull requests targeting `main`. The Pages workflow requires an explicit manual dispatch from `main`; it does not deploy on merge or push.
