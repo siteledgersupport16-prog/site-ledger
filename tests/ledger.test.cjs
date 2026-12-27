@@ -379,8 +379,9 @@ test('large Firestore histories no longer depend on a single root document', () 
 
 
 class FakeDocumentSnapshot {
-  constructor(id, value) {
+  constructor(id, value, ref = null) {
     this.id = id;
+    this.ref = ref;
     this.exists = value !== undefined;
     this._value = value === undefined ? undefined : JSON.parse(JSON.stringify(value));
     this.metadata = { fromCache: false };
@@ -444,7 +445,11 @@ class FakeCollectionReference {
       if (!path.startsWith(prefix)) continue;
       const remainder = path.slice(prefix.length);
       if (!remainder || remainder.includes('/')) continue;
-      docs.push(new FakeDocumentSnapshot(remainder, value));
+      docs.push(new FakeDocumentSnapshot(
+        remainder,
+        value,
+        new FakeDocumentReference(this.database, this.path + '/' + remainder)
+      ));
     }
     return new FakeCollectionSnapshot(docs);
   }
