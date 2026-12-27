@@ -1827,12 +1827,11 @@ function accountLabel(section, accountId, subLedger){
   return accountName(section, accountId) + ' (' + SECTION_LABELS[section] + ')';
 }
 function clientFlatName(clientId, subLedger){
-  // Engineer requested: "Sampath" = Engineer Selavu, "Sampath 2" = Client Selavu
   const name = accountName('client', clientId);
-  return subLedger === 'client' ? name + ' 2' : name;
+  return name + ' — ' + subLedgerLabel(subLedger);
 }
 function flattenedClientList(){
-  // Every client appears twice: once as itself (Engineer Selavu) and once as "Name 2" (Client Selavu)
+  // Keep the two ledgers unmistakable; the option value still identifies the exact ledger.
   const out = [];
   accountsFor('client').forEach(c => {
     out.push({ value: c.id + ':project', label: clientFlatName(c.id, 'project') });
@@ -2665,7 +2664,9 @@ function renderDailyEntry(){
 
 function handleClientLedgerSelection(){
   const selector = document.getElementById('de_client_account');
-  const selectedSubLedger = selector && selector.value ? selector.value.split(':')[1] : '';
+  const selectedValue = selector && selector.value ? String(selector.value) : '';
+  const separator = selectedValue.lastIndexOf(':');
+  const selectedSubLedger = separator >= 0 ? selectedValue.slice(separator + 1) : '';
   const clientOnly = selectedSubLedger === 'client';
   ['nonClientEntrySections','clientLinkHelp'].forEach(id => {
     const el = document.getElementById(id);
