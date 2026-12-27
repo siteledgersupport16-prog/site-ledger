@@ -1409,3 +1409,56 @@ test('Client Selavu mode ignores unrelated section values and saves no other led
   assert.equal(saved[0].type, 'Debit');
   assert.equal(saved[0].amount, 100);
 });
+
+
+test('Production Client selector clearly labels both ledgers and switches to Client Selavu-only form mode', () => {
+  const app = loadApplication('index.html');
+  vm.runInContext(`
+    state = {
+      accounts: { labour:[], material:[], supplier:[], client:[{id:'client_1',name:'Vijaya'}] },
+      profile: {name:'',business:'',phone:'',address:''},
+      transactions: []
+    };
+  `, app);
+  const options = JSON.parse(vm.runInContext('JSON.stringify(flattenedClientList())', app));
+  assert.deepEqual(options, [
+    { value:'client_1:project', label:'Vijaya — Engineer Selavu' },
+    { value:'client_1:client', label:'Vijaya — Client Selavu' }
+  ]);
+
+  const nonClient = app.document.getElementById('nonClientEntrySections');
+  const help = app.document.getElementById('clientLinkHelp');
+  const selector = app.document.getElementById('de_client_account');
+  selector.value = 'client_1:client';
+  app.handleClientLedgerSelection();
+  assert.equal(nonClient.style.display, 'none');
+  assert.equal(help.style.display, 'none');
+
+  selector.value = 'client_1:project';
+  app.handleClientLedgerSelection();
+  assert.equal(nonClient.style.display, '');
+  assert.equal(help.style.display, '');
+});
+
+test('Production Client Selavu Credit and Debit entries never create Engineer or other ledger mirrors', async () => {
+  for (const type of ['Credit', 'Debit']) {
+    const app = loadApplication('index.html');
+    prepareDailyEntry(app, ['client', 'labour', 'material', 'supplier', 'engineer'], type);
+    app.document.getElementById('de_client_account').value = 'client_1:client';
+    await app.saveDailyEntry();
+
+    const saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+    assert.equal(saved.length, 1);
+    assert.equal(saved[0].section, 'client');
+    assert.equal(saved[0].accountId, 'client_1');
+    assert.equal(saved[0].subLedger, 'client');
+    assert.equal(saved[0].type, type);
+    assert.equal(saved[0].amount, 100);
+    assert.equal(saved[0].auto, false);
+    assert.equal(app.totalsFor('client', 'client_1', 'client')[type.toLowerCase()], 100);
+    assert.equal(app.totalsFor('client', 'client_1', 'project').credit, 0);
+    assert.equal(app.totalsFor('client', 'client_1', 'project').debit, 0);
+    assert.equal(app.totalsFor('engineer', null, null).credit, 0);
+    assert.equal(app.totalsFor('engineer', null, null).debit, 0);
+  }
+});
