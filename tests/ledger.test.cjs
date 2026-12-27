@@ -904,7 +904,7 @@ test('Client credits create a linked main Engineer receipt with source identific
   assert.equal(engineerMirror.amount, 100);
   assert.equal(engineerMirror.date, client.date);
   assert.equal(engineerMirror.linkGroupId, client.linkGroupId);
-  assert.match(engineerMirror.notes, /Client: Client One/);
+  assert.equal(engineerMirror.notes, 'generated client case', 'the Engineer mirror preserves the entered note');
   assert.equal(app.overallTotals().credit, 100, 'business totals count the Client receipt once');
 
   const engineerSource = vm.runInContext('primarySiblingLabelFor(state.transactions.find(tx => tx.section === "engineer"))', app);
