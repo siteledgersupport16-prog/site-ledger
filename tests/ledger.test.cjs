@@ -1337,3 +1337,45 @@ test('concurrent remote entry is preserved while a local linked transaction edit
   assert.equal(editedGroup.find(tx => tx.id === 'primary_1').notes, 'edited primary');
   assert.ok(merged.transactions.some(tx => tx.id === 'remote_entry'));
 });
+
+
+test('Client Selavu credits and debits stay only in the selected Client Selavu ledger', async () => {
+  for (const type of ['Credit', 'Debit']) {
+    const app = loadApplication('staging/index.html');
+    prepareDailyEntry(app, ['client'], type);
+    app.document.getElementById('de_client_account').value = 'client_1:client';
+    await app.saveDailyEntry();
+
+    const saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+    assert.equal(saved.length, 1, 'Client Selavu creates exactly one transaction');
+    assert.equal(saved[0].section, 'client');
+    assert.equal(saved[0].accountId, 'client_1');
+    assert.equal(saved[0].subLedger, 'client');
+    assert.equal(saved[0].type, type);
+    assert.equal(saved[0].amount, 100);
+    assert.equal(saved[0].notes, 'generated client case');
+    assert.equal(saved[0].auto, false);
+    assert.equal(saved[0].linkGroupId.length > 0, true);
+
+    assert.equal(app.totalsFor('client', 'client_1', 'client')[type.toLowerCase()], 100);
+    assert.equal(app.totalsFor('client', 'client_1', 'project').credit, 0);
+    assert.equal(app.totalsFor('client', 'client_1', 'project').debit, 0);
+    assert.equal(app.totalsFor('engineer', null, null).credit, 0);
+    assert.equal(app.totalsFor('engineer', null, null).debit, 0);
+    assert.equal(app.overallTotals()[type.toLowerCase()], 100);
+  }
+});
+
+test('Client Selavu mode ignores unrelated section values and saves no other ledger entries', async () => {
+  const app = loadApplication('staging/index.html');
+  prepareDailyEntry(app, ['client', 'labour', 'material', 'supplier', 'engineer'], 'Debit');
+  app.document.getElementById('de_client_account').value = 'client_1:client';
+  await app.saveDailyEntry();
+
+  const saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
+  assert.equal(saved.length, 1);
+  assert.equal(saved[0].section, 'client');
+  assert.equal(saved[0].subLedger, 'client');
+  assert.equal(saved[0].type, 'Debit');
+  assert.equal(saved[0].amount, 100);
+});
