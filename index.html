@@ -1098,6 +1098,102 @@ table.ledger tbody tr:last-child td{border-bottom:0}
  .page-stat{padding:7px 5px}
 }
 
+
+/* UI refinement: balanced compact sizing, clearer active navigation and table actions */
+header.topbar{min-height:74px;padding:10px 20px;gap:16px}
+.brand .mark{font-size:22px}
+.stat{min-width:116px;padding:7px 10px;border-radius:10px}
+.stat .value{font-size:19px}
+.stat .label{font-size:9px}
+.user-badge{gap:7px}
+.excel-ribbon-tabs button{min-height:44px;padding:10px 17px;font-size:13px}
+.excel-ribbon-tabs button.active,
+.excel-ribbon-tabs button[aria-current="page"],
+.excel-ribbon-tabs button[aria-selected="true"]{
+ background:#E3F2E9!important;color:#075B3A!important;
+ border-bottom:3px solid #087443!important;font-weight:800!important;
+}
+.excel-ribbon-row:not(.excel-ribbon-tabs){min-height:48px;padding:6px 14px}
+.excel-tool{min-height:35px;padding:7px 11px;font-size:12px}
+.excel-group-title{display:none!important}
+.shell{grid-template-columns:276px minmax(0,1fr)}
+.account-search input{height:39px;font-size:13px}
+.workbook-pane-title{min-height:39px;padding:9px 13px}
+.nav-item{padding:9px 13px;font-size:12.5px}
+.section-group>summary.section-head{padding:10px 13px;font-size:11.5px}
+.section-body .nav-item{padding:7px 12px 7px 23px;font-size:11.5px}
+main.content{padding:19px 21px 36px}
+.daily-entry-heading{padding:15px 18px;margin-bottom:15px}
+.daily-entry-heading h1{font-size:23px}
+.daily-entry-date input{height:39px}
+.entry-section-heading{padding:10px 14px;font-size:14px}
+.entry-form .row{gap:11px;padding:13px 14px}
+.entry-form .field label{font-size:9.5px}
+.entry-form .field input,.entry-form .field select{min-height:39px;padding:7px 10px;font-size:13px}
+.type-toggle button{min-height:39px;padding:7px 11px;font-size:12px}
+.client-link-help{padding:9px 12px;margin-bottom:13px!important;font-size:11.5px}
+.entry-save-area{margin:15px 0}
+.entry-save-area button{min-height:41px;padding:10px 21px}
+.account-hero{padding:18px 21px;gap:18px;margin-bottom:13px}
+.account-kind{padding:4px 9px;font-size:10px;margin-bottom:6px}
+.account-hero h1{font-size:23px}
+.account-hero p{font-size:13px}
+.account-hero-balance{min-width:235px;padding-left:19px}
+.account-hero-balance strong{font-size:31px}
+.account-hero-balance span{font-size:12px}
+.page-stats{gap:11px;margin:13px 0}
+.page-stat{padding:12px 14px;gap:11px}
+.page-stat .value{font-size:19px}
+.metric-icon{width:39px;height:39px;font-size:21px}
+.period-note{padding:9px 11px;margin:10px 0 13px;font-size:11.5px}
+.account-toolbar,.summary-actions,.all-entries-toolbar{gap:7px;margin:12px 0}
+.account-filter select,.all-entries-toolbar select{height:36px}
+table.ledger{font-size:12.5px}
+table.ledger thead th{padding:10px 11px;font-size:11px}
+table.ledger tbody td{padding:9px 11px;font-size:12px}
+.pill{padding:3px 7px;font-size:10.5px}
+table.ledger button,table.ledger .ghost,table.ledger .del-btn,
+.account-date-group button,.all-entry-date button{
+ min-height:30px!important;padding:5px 9px!important;font-size:11px!important;border-radius:7px!important;
+}
+.account-date-group>summary,.all-entry-date>summary{padding:11px 13px}
+.account-date-body,.all-entry-date-body{padding:0 10px 10px}
+.bottom-statusbar{padding:7px 13px;font-size:10px}
+@media(max-width:1050px){
+ header.topbar{padding:10px 16px}
+ .shell{grid-template-columns:250px minmax(0,1fr)}
+ main.content{padding:16px}
+}
+@media(max-width:760px){
+ header.topbar{padding:9px 11px}
+ .brand .mark{font-size:19px}
+ .stat{padding:6px 4px}
+ .stat .value{font-size:clamp(10px,3vw,14px)}
+ .excel-ribbon-tabs button{min-height:40px;padding:9px 11px;font-size:11.5px}
+ .excel-ribbon-row:not(.excel-ribbon-tabs){min-height:43px;padding:5px 8px}
+ .excel-tool{min-height:33px;padding:6px 8px;font-size:10.5px}
+ main.content{padding:12px 10px 26px}
+ .daily-entry-heading{padding:13px}
+ .daily-entry-heading h1{font-size:21px}
+ .entry-section-heading{padding:9px 11px;font-size:13px}
+ .entry-form .row,.entry-fields{gap:9px;padding:11px}
+ .entry-form .field input,.entry-form .field select{min-height:38px;font-size:12.5px}
+ .account-hero{padding:14px}
+ .account-hero h1{font-size:21px}
+ .account-hero-balance strong{font-size:26px}
+ .page-stat{padding:8px 6px}
+ .page-stat .value{font-size:clamp(10px,2.9vw,13px)}
+ .metric-icon{width:30px;height:30px;font-size:16px}
+ table.ledger{min-width:650px}
+ table.ledger thead th{padding:9px 9px;font-size:10px}
+ table.ledger tbody td{padding:8px 9px;font-size:11.5px}
+}
+@media(max-width:390px){
+ .excel-ribbon-tabs button{padding:8px 9px;font-size:11px}
+ .excel-tool{padding:6px 7px;font-size:10px}
+ .page-stat .label{font-size:7.5px}
+}
+
 </style>
 </head>
 <body>
