@@ -1,8 +1,9 @@
 name: Deploy Site Ledger to GitHub Pages
 
+# Deployment is deliberately manual. Merging a pull request must never
+# publish the application automatically.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,13 +16,17 @@ concurrency:
 
 jobs:
   deploy:
+    # Only allow an explicitly dispatched run from main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out main
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Prepare static app
