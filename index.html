@@ -489,6 +489,132 @@
     .excel-tool{ padding:6px 8px; }
   }
 
+
+  /* Sunlight-friendly workbook refresh: visual-only overrides. */
+  :root{
+    --excel-green:#087443;
+    --excel-green-dark:#075B36;
+    --excel-green-light:#DDF3E7;
+    --excel-grid:#C9D8D0;
+    --excel-header:#075B3A;
+    --excel-selection:#C8EAD5;
+    --excel-muted:#43534A;
+  }
+  body{background:#F4F7F5;color:#17251E;font-size:14px;}
+  header.topbar{
+    background:linear-gradient(105deg,#075B3A 0%,#087B4B 100%);
+    color:#fff;padding:10px 18px;min-height:76px;gap:14px;
+    box-shadow:0 2px 7px rgba(12,55,34,.18);
+  }
+  .brand .mark{font-size:21px;font-weight:700;color:#fff;}
+  .brand .sub{font-size:12px;color:#E0F2E7;font-weight:600;}
+  .stats{gap:10px;align-items:center;}
+  .stat{
+    min-width:112px;text-align:center;padding:7px 12px;
+    background:#fff;border:1px solid rgba(255,255,255,.65);
+    border-radius:9px;box-shadow:0 1px 4px rgba(0,0,0,.12);
+  }
+  .stat .label{font-size:11px;color:#34483C;font-weight:700;letter-spacing:.35px;}
+  .stat .value{font-size:21px;color:#10251A;font-weight:700;}
+  .stat.credit .value{color:#087443;}
+  .stat.debit .value{color:#B42318;}
+  .stat.balance .value{color:#10251A;}
+  .user-badge .uname{font-size:13px;color:#fff;font-weight:600;}
+  .user-badge button{color:#fff;border-color:#78B795;}
+  .excel-ribbon{border-bottom:1px solid #B9C9C0;box-shadow:0 2px 5px rgba(22,50,34,.06);}
+  .excel-ribbon-tabs button{font-size:14px;font-weight:600;padding:10px 17px;color:#20372A;}
+  .excel-ribbon-tabs button.active{background:#E3F4E9;color:#075B36;border-bottom:3px solid #087443;}
+  .excel-ribbon-row{padding:6px 12px;gap:5px;}
+  .excel-tool{font-size:13px;font-weight:600;padding:8px 12px;border-radius:6px;border-color:#C4D0C9;}
+  .excel-tool.primary{background:#087443;border-color:#087443;}
+  .shell{min-height:calc(100vh - 190px);background:#F4F7F5;}
+  nav.sidebar{
+    width:300px;max-width:30vw;background:#F8FBF9;border-right:1px solid #BFCFC5;
+  }
+  .workbook-pane-title{height:38px;background:#E5F2EA;color:#16452D;font-size:12px;}
+  .nav-item{font-size:14px;padding:9px 13px;color:#17251E;}
+  .nav-item.active{background:#DDF3E7;color:#075B36;border-left:4px solid #087443;}
+  .nav-item .bal{font-size:12px;font-weight:600;color:#263B2F;}
+  .section-group > summary.section-head{font-size:12px;color:#173D29;background:#EAF4EE;padding:10px 13px;}
+  .section-body .nav-item{font-size:13px;padding-top:8px;padding-bottom:8px;}
+  .section-body .nav-item.active{background:#087443;color:#fff;border-left-color:#075B36;}
+  main.content{
+    padding:14px 18px 32px;background-color:#fff;
+    background-image:linear-gradient(to right,rgba(204,218,209,.20) 1px,transparent 1px),linear-gradient(to bottom,rgba(204,218,209,.20) 1px,transparent 1px);
+    background-size:28px 28px;
+  }
+  h1.page-title,.page-header{
+    background:#E8F5ED;border:1px solid #C6DFCF;border-bottom:1px solid #A9CDB6;
+    border-radius:10px;padding:15px 18px;margin:0 0 14px;color:#102D1D;
+  }
+  .page-header h1{font-size:25px;font-weight:750;color:#102D1D;}
+  .page-balance{font-size:29px;color:#075B36;}
+  .page-balance .tag{font-size:13px;color:#34483C;font-weight:600;}
+  .page-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px;}
+  .page-stat{
+    min-width:0;background:#fff;border:1px solid #C7D2CB;border-radius:9px;
+    padding:13px 15px;box-shadow:0 1px 3px rgba(20,55,35,.06);
+  }
+  .page-stat .label{font-size:12px;color:#34483C;font-weight:700;letter-spacing:.3px;}
+  .page-stat .value{font-size:23px;font-weight:750;color:#14271C;}
+  .page-stat.credit .value{color:#087443;}
+  .page-stat.debit .value{color:#B42318;}
+  .page-stat.balance .value.pos{color:#075B36;}
+  .period-note{font-size:13px;color:#263B30;line-height:1.55;}
+  button{font-size:13px;font-weight:650;border-radius:6px;padding:8px 12px;}
+  button.ghost{color:#1D3326;border-color:#AEBEB4;background:#fff;}
+  input,select{font-size:14px;min-height:36px;border:1px solid #9EAEA3;color:#17251E;}
+  .entry-form .field label,.profile-form label{font-size:12px;color:#34483C;font-weight:650;}
+  .table-wrap{border:1px solid #AEBEB5;border-radius:8px;overflow:auto;box-shadow:0 1px 3px rgba(20,55,35,.05);}
+  table.ledger{font-size:14px;min-width:760px;}
+  table.ledger thead th{
+    background:#075B3A;color:#fff;border-right:1px solid #3B8060;border-bottom:1px solid #06482E;
+    padding:11px 12px;font-size:13px;font-weight:700;letter-spacing:.2px;
+  }
+  table.ledger tbody td{
+    padding:10px 12px;border-right:1px solid #D4DED8;border-bottom:1px solid #D4DED8;
+    color:#17251E;font-size:14px;
+  }
+  table.ledger tbody tr:nth-child(even) td{background:#F7FAF8;}
+  table.ledger tbody tr:hover td{background:#EAF5EE;}
+  td.num,th.num{font-weight:650;}
+  .pill{font-size:12px;padding:4px 9px;font-weight:700;border-radius:5px;}
+  .pill.credit{background:#D8F2E2;color:#075B36;}
+  .pill.debit{background:#FCE4E2;color:#A61B16;}
+  .bottom-statusbar{font-size:12px;color:#263B30;background:#EAF2ED;border-top:1px solid #B9C9C0;padding:7px 12px;}
+  .empty-state{font-size:14px;color:#34483C;}
+  :focus-visible{outline:3px solid #176BBA!important;outline-offset:2px;}
+  @media(max-width:1100px){
+    header.topbar{align-items:flex-start;}
+    .stats{gap:7px;flex-wrap:wrap;}
+    .stat{min-width:94px;padding:6px 8px;}
+    .stat .value{font-size:18px;}
+    nav.sidebar{width:260px;}
+  }
+  @media(max-width:900px){
+    .stats{display:flex;width:100%;justify-content:flex-start;}
+    nav.sidebar{width:100%;max-width:none;max-height:300px;}
+    .page-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media(max-width:560px){
+    header.topbar{padding:10px;gap:8px;}
+    .brand .mark{font-size:18px;}
+    .brand .sub{font-size:10px;}
+    .stat{flex:1;min-width:calc(33.333% - 8px);}
+    .stat .value{font-size:16px;}
+    .stat .label{font-size:9px;}
+    main.content{padding:10px;background-size:22px 22px;}
+    .page-header{align-items:flex-start;padding:12px;}
+    .page-header h1{font-size:20px;}
+    .page-balance{font-size:22px;}
+    .page-stats{grid-template-columns:1fr;gap:8px;}
+    .page-stat{padding:10px 12px;}
+    .page-stat .value{font-size:20px;}
+    .excel-ribbon-tabs button{padding:8px 9px;font-size:12px;}
+    .excel-tool{font-size:12px;padding:7px 8px;}
+    .bottom-statusbar{flex-wrap:wrap;}
+  }
+
 </style>
 </head>
 <body>
