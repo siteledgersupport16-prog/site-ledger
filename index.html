@@ -615,6 +615,160 @@
     .bottom-statusbar{flex-wrap:wrap;}
   }
 
+
+  /* Match the approved account-ledger reference layout. */
+  .formula-bar{display:none!important;}
+  nav.sidebar{width:360px;max-width:31vw;}
+  .account-search{padding:10px 12px 7px;background:#F8FBF9;}
+  .account-search input{width:100%;height:38px;padding:8px 12px;border:1px solid #B8C8BE;border-radius:7px;font-size:14px;background:#fff;}
+  .workbook-pane-title{height:38px;font-size:12px;background:#E5F2EA;color:#16452D;}
+  .account-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#E6F4EC;border:1px solid #C6DFCF;border-radius:10px;padding:18px 20px;margin:0 0 14px;max-width:none!important;}
+  .account-hero-copy{min-width:0;}
+  .account-kind{display:inline-block;background:#087443;color:#fff;border-radius:7px;padding:5px 10px;font-size:11px;font-weight:700;letter-spacing:.25px;margin-bottom:8px;}
+  .account-hero h1{font-size:25px;line-height:1.2;margin:0;color:#102D1D;font-weight:750;}
+  .account-hero p{margin:5px 0 0;color:#263B30;font-size:14px;}
+  .account-hero-balance{min-width:270px;text-align:right;border-left:1px solid #B6D0C0;padding:4px 4px 4px 22px;display:flex;flex-direction:column;gap:4px;}
+  .account-hero-balance strong{font-size:34px;line-height:1.15;color:#075B36;font-weight:750;white-space:nowrap;}
+  .account-hero-balance span{font-size:14px;color:#263B30;font-weight:600;}
+  .page-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px;}
+  .page-stat{display:flex;align-items:center;gap:14px;min-width:0;background:#fff;border:1px solid #C7D2CB;border-radius:9px;padding:13px 15px;box-shadow:0 1px 3px rgba(20,55,35,.06);}
+  .page-stat .label{font-size:12px;color:#34483C;font-weight:700;letter-spacing:.3px;}
+  .page-stat .value{font-size:23px;font-weight:750;color:#14271C;}
+  .metric-icon{width:48px;height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#DDF3E7;color:#087443;font-size:30px;font-weight:700;}
+  .debit-icon{background:#FCE7E5;color:#B42318;}
+  .balance-icon{background:#E5F0FC;color:#185ABD;font-size:25px;}
+  .period-note{display:flex;align-items:center;gap:9px;background:#E8F3FC;color:#183B5B;border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:13px;line-height:1.45;}
+  .period-info-icon{width:18px;height:18px;flex:0 0 18px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#1876C9;color:#fff;font-size:12px;font-weight:700;}
+  .account-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .account-filter{display:flex;flex-direction:column;gap:4px;margin-right:2px;}
+  .account-filter label{font-size:11px;font-weight:700;color:#263B30;letter-spacing:.25px;}
+  .account-filter select{min-height:36px;font-size:13px;}
+  .account-toolbar button{white-space:nowrap;}
+  .danger-outline{color:#B42318!important;border-color:#B42318!important;background:#fff!important;}
+  .danger-outline:hover{background:#FFF1F0!important;}
+  .table-wrap{border:1px solid #AEBEB5;border-radius:8px;overflow:auto;box-shadow:0 1px 3px rgba(20,55,35,.05);}
+  table.ledger{font-size:14px;min-width:760px;}
+  table.ledger thead th{background:#075B3A;color:#fff;border-right:1px solid #3B8060;border-bottom:1px solid #06482E;padding:11px 12px;font-size:13px;font-weight:700;}
+  table.ledger tbody td{padding:10px 12px;border-right:1px solid #D4DED8;border-bottom:1px solid #D4DED8;color:#17251E;font-size:14px;}
+  .account-date-group>summary{background:#EDF5EF;border:1px solid #D3E0D7;padding:9px 12px;color:#193A28;}
+  .account-date-group>summary:hover{background:#E4F1E8;}
+  @media(max-width:900px){nav.sidebar{width:100%;max-width:none;}.account-hero{align-items:flex-start;}.account-hero-balance{min-width:190px;}.page-stats{grid-template-columns:1fr;}}
+  @media(max-width:600px){.account-hero{flex-direction:column;}.account-hero-balance{border-left:0;border-top:1px solid #B6D0C0;padding:12px 0 0;text-align:left;min-width:0;width:100%;}.account-hero-balance strong{font-size:27px;}.account-hero h1{font-size:21px;}.account-toolbar{align-items:stretch;}.account-filter{width:100%;}.account-toolbar button{flex:1;}}
+
+
+  /* Mobile-first workbook layout: stack the application instead of shrinking desktop columns. */
+  @media(max-width:760px){
+    html,body{width:100%;max-width:100%;overflow-x:hidden;}
+    #appRoot{width:100%;max-width:100%;overflow-x:clip;}
+    header.topbar{
+      display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+      gap:9px;padding:10px 12px;min-height:0;
+    }
+    header.topbar>.brand{display:flex;align-items:center;gap:7px 9px;flex-wrap:wrap;}
+    .brand .mark{font-size:20px;line-height:1.15;}
+    .brand .sub{font-size:9px;letter-spacing:.2px;}
+    #syncStatus{width:100%;margin-left:0!important;font-size:10px!important;}
+    header.topbar>div:nth-child(2){
+      width:100%;display:flex!important;flex-direction:column;align-items:stretch!important;gap:8px;
+    }
+    .stats{
+      display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+      width:100%;min-width:0;
+    }
+    .stat{
+      min-width:0;width:100%;text-align:center;padding:6px 3px;
+      border:1px solid #D0DED5;border-radius:7px;background:#fff;
+    }
+    .stat .label{font-size:9px;line-height:1.2;letter-spacing:0;color:#34483C;font-weight:700;}
+    .stat .value{
+      display:block;font-size:clamp(10px,3.25vw,14px);line-height:1.25;
+      white-space:nowrap;letter-spacing:-.45px;color:#10251A;
+    }
+    .user-badge{width:100%;margin:0!important;display:flex;justify-content:flex-end;gap:7px;}
+    .user-badge img{width:23px;height:23px;}
+    .user-badge .uname{max-width:calc(100vw - 150px);font-size:11px;}
+    .user-badge button{font-size:11px;padding:5px 9px;}
+    .excel-ribbon{width:100%;min-width:0;}
+    .excel-ribbon-row.excel-ribbon-tabs{
+      display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;gap:2px;padding:5px 7px;
+    }
+    .excel-ribbon-tabs button{flex:0 0 auto;white-space:nowrap;padding:9px 11px;font-size:12px;}
+    .excel-ribbon-row:not(.excel-ribbon-tabs){
+      display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 9px;
+    }
+    .excel-ribbon-row .excel-group{display:flex;flex-wrap:wrap;gap:5px;}
+    .excel-ribbon-row .excel-ribbon-sep,.excel-group-title{display:none;}
+    .excel-tool{font-size:11px;padding:7px 8px;white-space:nowrap;}
+    .formula-bar{display:none!important;}
+    .shell{
+      display:flex;flex-direction:column;width:100%;min-width:0;min-height:0;
+      overflow:visible;
+    }
+    nav.sidebar{
+      order:0;width:100%!important;max-width:none!important;flex:0 0 auto;
+      max-height:190px;min-height:0;overflow-y:auto;overflow-x:hidden;
+      border-right:0;border-bottom:1px solid #BFCFC5;padding:7px 0 9px;
+      overscroll-behavior:contain;
+    }
+    .account-search{position:sticky;top:0;z-index:2;padding:5px 9px;background:#F8FBF9;}
+    .account-search input{height:35px;font-size:13px;}
+    .workbook-pane-title{height:30px;padding:5px 10px;font-size:10px;}
+    .nav-top{padding-bottom:4px;margin-bottom:4px;}
+    .nav-item{padding:7px 11px;font-size:12px;}
+    .section-group>summary.section-head{padding:7px 11px;font-size:10.5px;}
+    .section-body .nav-item{padding:6px 14px;font-size:11.5px;}
+    main.content{
+      order:1;width:100%;min-width:0;max-width:100%;flex:1 1 auto;
+      padding:11px 10px 24px;overflow-x:hidden;background-size:22px 22px;
+    }
+    .page-title,.page-header{max-width:100%;overflow-wrap:anywhere;}
+    .account-hero{
+      width:100%;min-width:0;display:flex;flex-direction:column;align-items:stretch;
+      gap:10px;padding:12px;margin-bottom:10px;
+    }
+    .account-hero h1{font-size:20px;overflow-wrap:anywhere;}
+    .account-hero-balance{
+      min-width:0;width:100%;text-align:left;border-left:0;border-top:1px solid #B6D0C0;
+      padding:9px 0 0;display:flex;flex-direction:row;align-items:baseline;
+      justify-content:space-between;flex-wrap:wrap;gap:5px 10px;
+    }
+    .account-hero-balance strong{font-size:25px;white-space:normal;overflow-wrap:anywhere;}
+    .account-hero-balance span{font-size:12px;}
+    .page-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px;}
+    .page-stat{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:8px 7px;min-width:0;}
+    .metric-icon{width:27px;height:27px;flex-basis:27px;border-radius:7px;font-size:18px;}
+    .balance-icon{font-size:15px;}
+    .page-stat .label{font-size:9px;line-height:1.2;letter-spacing:0;}
+    .page-stat .value{font-size:clamp(10px,3.1vw,13px);line-height:1.25;white-space:nowrap;letter-spacing:-.4px;}
+    .period-note{font-size:11px;padding:8px 9px;line-height:1.4;}
+    .account-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px;}
+    .account-filter{grid-column:1/-1;width:100%;}
+    .account-filter select{width:100%;}
+    .account-toolbar button{width:100%;min-width:0;white-space:normal;font-size:11px;padding:8px 5px;}
+    .table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+    table.ledger{min-width:700px;}
+    .entry-form{max-width:100%;overflow:hidden;}
+    .entry-form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+    .entry-form .field{min-width:0!important;width:100%;}
+    .entry-form .field input,.entry-form .field select{width:100%;min-width:0;}
+    .entry-form .field[style*="flex:1"]{grid-column:1/-1;}
+    #sheetTabs{max-width:100%;overflow-x:auto;}
+    .bottom-statusbar{gap:5px;padding:7px 9px;font-size:10px;flex-wrap:wrap;}
+    .status-left,.status-right{gap:8px;flex-wrap:wrap;}
+  }
+  @media(max-width:390px){
+    .brand .sub{font-size:8px;}
+    .stats{gap:4px;}
+    .stat{padding:6px 2px;}
+    .stat .label{font-size:8px;}
+    .stat .value{font-size:10px;letter-spacing:-.55px;}
+    .page-stats{gap:4px;}
+    .page-stat{padding:7px 5px;}
+    .page-stat .value{font-size:10px;letter-spacing:-.55px;}
+    .account-toolbar{grid-template-columns:1fr 1fr;}
+  }
+
 </style>
 </head>
 <body>
@@ -2621,7 +2775,8 @@ function renderSidebar(){
   const v = parseView(activeView);
   const sb = document.getElementById('sidebar');
 
-  let html = `<div class="workbook-pane-title"><span>WORKBOOK</span><span>${currentUser ? escapeHtml(currentUser.displayName || currentUser.email || 'Ledger') : 'Ledger'}</span></div>
+  let html = `<div class="account-search"><input id="accountSearch" type="search" placeholder="⌕  Search accounts…" oninput="filterSidebarAccounts(this.value)" aria-label="Search accounts"></div>
+  <div class="workbook-pane-title"><span>WORKBOOK</span><span>${currentUser ? escapeHtml(currentUser.displayName || currentUser.email || 'Ledger') : 'Ledger'}</span></div>
   <div class="nav-top">
     <div class="nav-item ${activeView==='entry'?'active':''}" onclick="goTo('entry')">🖊 &nbsp;Daily Entry</div>
     <div class="nav-item ${activeView==='summary'?'active':''}" onclick="goTo('summary')">📊 &nbsp;Summary</div>
@@ -2684,6 +2839,21 @@ function renderSidebar(){
 function handleAddAccount(section){
   const input = document.getElementById('add_' + section);
   addAccount(section, input.value);
+}
+
+function filterSidebarAccounts(query){
+  const q = String(query || '').trim().toLocaleLowerCase();
+  document.querySelectorAll('#sidebar .section-group').forEach(group => {
+    const items = [...group.querySelectorAll('.section-body .nav-item')];
+    if(!items.length) return;
+    let visible = 0;
+    items.forEach(item => {
+      const match = !q || item.textContent.toLocaleLowerCase().includes(q);
+      item.style.display = match ? '' : 'none';
+      if(match) visible++;
+    });
+    group.style.display = visible ? '' : 'none';
+  });
 }
 
 /* ---------------- Daily Entry page ---------------- */
@@ -2882,27 +3052,28 @@ function renderAccountPage(section, accountId, subLedger){
     : 'Showing the complete ledger history. Running balances are cumulative from the first recorded transaction.';
 
   document.getElementById('mainContent').innerHTML = `
-    <div class="page-header"><h1>${escapeHtml(title)}</h1></div>
-    ${subtitle ? `<div style="font-size:12px; color:var(--muted); margin-top:-14px; margin-bottom:16px;">${subtitle}</div>` : ''}
-    <div class="page-stats">
-      <div class="page-stat credit"><div class="label">${isFiltered ? 'PERIOD CREDIT' : 'TOTAL CREDIT'}</div><div class="value">${fmt(displayTotals.credit)}</div></div>
-      <div class="page-stat debit"><div class="label">${isFiltered ? 'PERIOD DEBIT' : 'TOTAL DEBIT'}</div><div class="value">${fmt(displayTotals.debit)}</div></div>
-      <div class="page-stat balance"><div class="label">CLOSING BALANCE</div><div class="value ${balanceDisplay.className}">${balanceDisplay.value}</div></div>
-    </div>
-    <div class="period-note">${periodNote}</div>
-    <div class="no-print" style="display:flex; gap:18px; flex-wrap:wrap; margin-bottom:14px;">
-      <div class="excel-inline-panel">
-        <div style="font-size:10.5px; color:#5C6962; font-weight:600; letter-spacing:.25px; margin-right:3px;">SHOW ENTRIES FOR</div>
-        <select onchange="setDateFilter(this.value)">${dateOptions}</select>
+    <div class="account-hero">
+      <div class="account-hero-copy">
+        ${section === 'client' ? '<span class="account-kind">CLIENT SELAVU ACCOUNT</span>' : '<span class="account-kind">ACCOUNT LEDGER</span>'}
+        <h1>${escapeHtml(title)}</h1>
+        <p>${section === 'client' ? 'Independent account ledger' : escapeHtml(subtitle || 'Account ledger')}</p>
       </div>
+      <div class="account-hero-balance"><strong>${balanceDisplay.value}</strong><span>Current closing balance</span></div>
     </div>
-    <div class="summary-actions no-print">
-      <button onclick="jumpToEntry('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}')">+ Add entry here</button>
-      <button class="ghost" onclick="exportAccountExcel('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}')">Export Excel (.xlsx)</button>
-      <button class="ghost" onclick="printAccountReport('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}')">Export PDF</button>
-      <button class="ghost" onclick="setAccountDatesExpanded('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}',true)">Expand all</button>
-      <button class="ghost" onclick="setAccountDatesExpanded('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}',false)">Collapse all</button>
-      ${section !== 'engineer' ? `<button class="ghost" onclick="deleteAccount('${escapeJs(section)}','${escapeJs(accountId)}')" style="color:var(--debit); border-color:var(--debit);">Delete this ${SECTION_LABELS[section].toLowerCase()}</button>` : ''}
+    <div class="page-stats">
+      <div class="page-stat credit"><span class="metric-icon">↑</span><div><div class="label">${isFiltered ? 'PERIOD CREDIT' : 'TOTAL CREDIT'}</div><div class="value">${fmt(displayTotals.credit)}</div></div></div>
+      <div class="page-stat debit"><span class="metric-icon debit-icon">↓</span><div><div class="label">${isFiltered ? 'PERIOD DEBIT' : 'TOTAL DEBIT'}</div><div class="value">${fmt(displayTotals.debit)}</div></div></div>
+      <div class="page-stat balance"><span class="metric-icon balance-icon">⚖</span><div><div class="label">CLOSING BALANCE</div><div class="value ${balanceDisplay.className}">${balanceDisplay.value}</div></div></div>
+    </div>
+    <div class="period-note"><span class="period-info-icon">i</span>${periodNote}</div>
+    <div class="account-toolbar no-print">
+      <div class="account-filter"><label>SHOW ENTRIES FOR</label><select onchange="setDateFilter(this.value)">${dateOptions}</select></div>
+      <button onclick="jumpToEntry('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}')">＋ Add entry here</button>
+      <button class="ghost" onclick="exportAccountExcel('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}')">▣ Export Excel (.xlsx)</button>
+      <button class="ghost" onclick="printAccountReport('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}')">▤ Export PDF</button>
+      <button class="ghost" onclick="setAccountDatesExpanded('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}',true)">⊞ Expand all</button>
+      <button class="ghost" onclick="setAccountDatesExpanded('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}',false)">⊟ Collapse all</button>
+      ${section !== 'engineer' ? `<button class="ghost danger-outline" onclick="deleteAccount('${escapeJs(section)}','${escapeJs(accountId)}')">♧ Delete this ${SECTION_LABELS[section].toLowerCase()}</button>` : ''}
     </div>
     <div class="account-date-groups">${groupsHtml}</div>
   `;
