@@ -111,7 +111,21 @@ test('Site Ledger renders safely and remains usable across mobile, tablet and de
     route.fulfill({ status: 200, contentType: 'application/javascript', body: '' })
   );
   await page.route('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', route =>
-    route.fulfill({ status: 200, contentType: 'application/javascript', body: 'window.XLSX = {};' })
+    route.fulfill({
+      status: 200,
+      contentType: 'application/javascript',
+      body: [
+        'window.__xlsxExports = [];',
+        'window.XLSX = {',
+        '  utils: {',
+        '    book_new: () => ({ SheetNames: [], Sheets: {} }),',
+        '    aoa_to_sheet: rows => ({ rows }),',
+        '    book_append_sheet: (book, sheet, name) => { book.SheetNames.push(name); book.Sheets[name] = sheet; }',
+        '  },',
+        '  writeFile: (book, filename) => window.__xlsxExports.push({ filename, book: JSON.parse(JSON.stringify(book)) })',
+        '};'
+      ].join('\\n')
+    })
   );
   await page.route('https://fonts.googleapis.com/**', route => route.abort());
   await page.route('https://fonts.gstatic.com/**', route => route.abort());
@@ -227,6 +241,58 @@ test('Site Ledger renders safely and remains usable across mobile, tablet and de
   assert.equal(afterDelete.totals.credit, 10);
   assert.equal(afterDelete.totals.debit, 30);
   assert.equal(afterDelete.totals.balance, -20);
+
+  // Summary must show the client split and count only primary transactions in business totals.
+  await page.locator('#ribbonSummary').click();
+  await page.getByText('Business totals — real transactions', { exact: true }).waitFor();
+  assert.ok((await page.locator('#mainContent').innerText()).includes('Client One'));
+  const summaryState = await page.evaluate(() => ({
+    totals: overallTotals(),
+    clientClient: totalsFor('client', 'client_1', 'client'),
+    clientProject: totalsFor('client', 'client_1', 'project')
+  }));
+  assert.equal(summaryState.totals.credit, 10);
+  assert.equal(summaryState.totals.debit, 30);
+  assert.equal(summaryState.clientClient.credit, 10);
+  assert.equal(summaryState.clientProject.debit, 20);
+
+  // Account creation rejects duplicate names without adding a second account.
+  await page.evaluate(() => { document.getElementById('add_labour').closest('details').open = true; });
+  await page.locator('#add_labour').fill('QA Labour Account');
+  await page.locator('#sidebar .section-group').filter({ has: page.locator('#add_labour') }).getByRole('button').click();
+  await page.waitForFunction(() => state.accounts.labour.some(account => account.name === 'QA Labour Account'));
+  assert.equal(await page.evaluate(() => state.accounts.labour.filter(account => account.name === 'QA Labour Account').length), 1);
+  await page.locator('#add_labour').fill('QA Labour Account');
+  await page.locator('#sidebar .section-group').filter({ has: page.locator('#add_labour') }).getByRole('button').click();
+  assert.equal(await page.evaluate(() => state.accounts.labour.filter(account => account.name === 'QA Labour Account').length), 1);
+  assert.ok(await page.evaluate(() => window.__alerts.some(message => message.includes('already exists'))));
+
+  // Excel export should include one row per real transaction, not duplicate mirror rows.
+  await page.locator('#ribbonSummary').click();
+  await page.getByRole('button', { name: 'Export Excel (.xlsx)' }).click();
+  const exported = await page.evaluate(() => window.__xlsxExports[0]);
+  assert.ok(exported.filename.endsWith('.xlsx'));
+  assert.ok(exported.book.SheetNames.includes('All Entries'));
+  assert.ok(exported.book.SheetNames.includes('Summary'));
+  assert.equal(exported.book.Sheets['All Entries'].rows.length, 5);
+  assert.equal(exported.book.Sheets['Summary'].rows.at(-1)[0], 'BUSINESS TOTAL');
+  assert.equal(exported.book.Sheets['Summary'].rows.at(-1)[2], 10);
+  assert.equal(exported.book.Sheets['Summary'].rows.at(-1)[3], 30);
+
+  // Profile edits are persisted through the normal UI handler.
+  await page.locator('#ribbonProfile').click();
+  await page.locator('#p_name').fill('Browser QA Engineer');
+  await page.locator('#p_business').fill('Site Ledger Test Firm');
+  await page.locator('#p_phone').fill('9000000000');
+  await page.locator('#p_address').fill('Staging Test Address');
+  await page.getByRole('button', { name: 'Save profile' }).click();
+  const savedProfile = await page.evaluate(() => state.profile);
+  assert.deepEqual(savedProfile, {
+    name: 'Browser QA Engineer',
+    business: 'Site Ledger Test Firm',
+    phone: '9000000000',
+    address: 'Staging Test Address'
+  });
 
   assert.deepEqual(pageErrors, [], 'the browser must not report uncaught application errors');
   await page.close();
