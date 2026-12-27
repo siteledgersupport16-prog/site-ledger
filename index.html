@@ -298,7 +298,7 @@
   }
   .excel-ribbon-tabs button:hover{ background:#F1F5F2; border-color:#B7C8BC; }
   .excel-ribbon-tabs button.active{ color:var(--excel-green-dark); border-bottom-color:var(--excel-green); font-weight:600; background:#F5F8F6; }
-  .excel-tool{
+\n  .action-icon{width:16px;height:16px;flex:0 0 16px;display:inline-block;vertical-align:middle;}\n  .excel-tool,.summary-actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;}\n\n  .excel-tool{
     background:#fff; color:#2F3B35; border:1px solid transparent; border-radius:3px;
     padding:7px 10px; font-size:12px; font-weight:500; display:inline-flex; align-items:center; gap:6px;
   }
@@ -1309,8 +1309,8 @@ body[data-theme="purple"] .bottom-statusbar{background:#F2ECFA;border-color:#E0D
     </div>
     <div class="excel-ribbon-sep"></div>
     <div class="excel-group">
-      <button class="excel-tool" onclick="exportExcel()">▣ Export Excel</button>
-      <button class="excel-tool" onclick="exportCurrentPdf()">▤ Export PDF</button>
+      <button class="excel-tool" onclick="exportExcel()"><svg class="action-icon excel-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 2v7h7M8 12l4 6m0-6-4 6m7-6h2m-2 3h2m-2 3h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Export Excel</button>
+      <button class="excel-tool" onclick="exportCurrentPdf()"><svg class="action-icon pdf-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 2v7h7M7.5 17v-5h2a1.5 1.5 0 0 1 0 3h-2m5 2v-5h1a2.5 2.5 0 0 1 0 5zm5-5h3m-3 0v5m0-2h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Export PDF</button>
     </div>
     <div class="excel-ribbon-sep"></div>
     <div class="excel-group">
@@ -3553,8 +3553,8 @@ function renderAccountPage(section, accountId, subLedger){
     <div class="account-toolbar no-print">
       <div class="account-filter"><label>SHOW ENTRIES FOR</label><select onchange="setDateFilter(this.value)">${dateOptions}</select></div>
       <button onclick="jumpToEntry('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}')">＋ Add entry here</button>
-      <button class="ghost" onclick="exportAccountExcel('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}')">▣ Export Excel (.xlsx)</button>
-      <button class="ghost" onclick="printAccountReport('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}')">▤ Export PDF</button>
+      <button class="ghost" onclick="exportAccountExcel('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}')"><svg class="action-icon excel-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 2v7h7M8 12l4 6m0-6-4 6m7-6h2m-2 3h2m-2 3h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Export Excel (.xlsx)</button>
+      <button class="ghost" onclick="printAccountReport('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}')"><svg class="action-icon pdf-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 2v7h7M7.5 17v-5h2a1.5 1.5 0 0 1 0 3h-2m5 2v-5h1a2.5 2.5 0 0 1 0 5zm5-5h3m-3 0v5m0-2h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Export PDF</button>
       <button class="ghost" onclick="setAccountDatesExpanded('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}',true)">⊞ Expand all</button>
       <button class="ghost" onclick="setAccountDatesExpanded('${escapeJs(section)}','${escapeJs(accountId||'')}','${escapeJs(subLedger||'')}',false)">⊟ Collapse all</button>
       ${section !== 'engineer' ? `<button class="ghost danger-outline" onclick="deleteAccount('${escapeJs(section)}','${escapeJs(accountId)}')">♧ Delete this ${SECTION_LABELS[section].toLowerCase()}</button>` : ''}
@@ -3642,8 +3642,8 @@ function renderSummary(){
   document.getElementById('mainContent').innerHTML = `
     <h1 class="page-title">Summary — Everything at a glance</h1>
     <div class="summary-actions">
-      <button class="ghost" onclick="exportExcel()">Export Excel (.xlsx)</button>
-      <button class="ghost" onclick="printSummaryReport()">Export PDF</button>
+      <button class="ghost" onclick="exportExcel()"><svg class="action-icon excel-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 2v7h7M8 12l4 6m0-6-4 6m7-6h2m-2 3h2m-2 3h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Export Excel (.xlsx)</button>
+      <button class="ghost" onclick="printSummaryReport()"><svg class="action-icon pdf-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 2v7h7M7.5 17v-5h2a1.5 1.5 0 0 1 0 3h-2m5 2v-5h1a2.5 2.5 0 0 1 0 5zm5-5h3m-3 0v5m0-2h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Export PDF</button>
     </div>
 
     <div style="background:var(--ink); color:#EDEBE3; border-radius:var(--radius); padding:18px 20px; margin-bottom:26px; display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
@@ -3872,8 +3872,8 @@ function renderAllEntries(){
   document.getElementById('mainContent').innerHTML = `
     <h1 class="page-title">All Entries — grouped by date</h1>
     <div class="summary-actions">
-      <button class="ghost" onclick="exportAllEntriesExcel()">Export Excel (.xlsx)</button>
-      <button class="ghost" onclick="printReport('all')">Export PDF</button>
+      <button class="ghost" onclick="exportAllEntriesExcel()"><svg class="action-icon excel-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 2v7h7M8 12l4 6m0-6-4 6m7-6h2m-2 3h2m-2 3h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Export Excel (.xlsx)</button>
+      <button class="ghost" onclick="printReport('all')"><svg class="action-icon pdf-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 2v7h7M7.5 17v-5h2a1.5 1.5 0 0 1 0 3h-2m5 2v-5h1a2.5 2.5 0 0 1 0 5zm5-5h3m-3 0v5m0-2h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Export PDF</button>
       <button class="ghost" onclick="setAllEntriesExpanded(true)">Expand all</button>
       <button class="ghost" onclick="setAllEntriesExpanded(false)">Collapse all</button>
     </div>
