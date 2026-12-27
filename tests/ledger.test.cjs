@@ -494,6 +494,9 @@ class FakeFirestoreTransaction {
     this.operations = [];
   }
   async get(reference) {
+    if (!(reference instanceof FakeDocumentReference)) {
+      throw new TypeError('Transactions can only read DocumentReference objects.');
+    }
     return reference.get();
   }
   set(reference, value, options = {}) {
