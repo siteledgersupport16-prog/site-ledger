@@ -253,7 +253,9 @@ test('Site Ledger renders safely and remains usable across mobile, tablet and de
   }));
   assert.equal(summaryState.totals.credit, 10);
   assert.equal(summaryState.totals.debit, 30);
-  assert.equal(summaryState.clientClient.credit, 10);
+  // The form selected the Client's project sub-ledger, not the client sub-ledger.
+  assert.equal(summaryState.clientClient.credit, 0);
+  assert.equal(summaryState.clientProject.credit, 10);
   assert.equal(summaryState.clientProject.debit, 20);
 
   // Account creation rejects duplicate names without adding a second account.
