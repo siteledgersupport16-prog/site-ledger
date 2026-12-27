@@ -1260,6 +1260,64 @@ body[data-theme="purple"] .bottom-statusbar{background:#F2ECFA;border-color:#E0D
 
 
 .ui-icon{width:17px;height:17px;flex:0 0 17px;display:inline-block;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ui-icon.logo-icon{width:30px;height:30px;flex-basis:30px;stroke-width:2.2}.brand-mark{display:inline-flex;align-items:center;gap:9px}.nav-item .nav-label,.section-head .section-label,.workbook-title-label{display:inline-flex;align-items:center;gap:8px;min-width:0}.nav-top .nav-item{justify-content:flex-start}.excel-ribbon-tabs button,.excel-tool{display:inline-flex;align-items:center;gap:7px}
+
+/* Slimmer global header and navigation ribbon */
+header.topbar{min-height:60px!important;padding:7px 18px!important;gap:13px!important}
+header.topbar .brand{gap:8px!important}
+header.topbar .brand .mark{font-size:20px!important;line-height:1.1}
+header.topbar .brand .ui-icon{width:25px;height:25px;flex-basis:25px}
+header.topbar .stat{min-width:104px;padding:5px 9px!important;border-radius:9px}
+header.topbar .stat .value{font-size:17px;line-height:1.15}
+header.topbar .stat .label{font-size:8px;line-height:1.1}
+header.topbar .user-badge{gap:6px!important}
+.excel-ribbon-tabs{min-height:37px!important;padding-top:0!important;padding-bottom:0!important}
+.excel-ribbon-tabs button{min-height:37px!important;padding:7px 14px!important;font-size:12px!important;line-height:1.15}
+.excel-ribbon-tabs button.active{border-bottom-width:2px!important}
+.excel-ribbon-row:not(.excel-ribbon-tabs){min-height:40px!important;padding:4px 12px!important;gap:7px!important}
+.excel-tool{min-height:31px!important;padding:5px 9px!important;font-size:11.5px!important;line-height:1.15}
+.excel-ribbon-sep{height:23px!important}
+@media(max-width:1050px){
+ header.topbar{min-height:56px!important;padding:6px 12px!important;gap:8px!important}
+ header.topbar .stat{min-width:88px;padding:4px 6px!important}
+ header.topbar .stat .value{font-size:15px}
+}
+@media(max-width:760px){
+ header.topbar{min-height:0!important;padding:7px 10px!important}
+ .excel-ribbon-tabs button{min-height:35px!important;padding:7px 9px!important;font-size:11px!important}
+ .excel-ribbon-row:not(.excel-ribbon-tabs){min-height:37px!important;padding:4px 7px!important}
+ .excel-tool{min-height:29px!important;padding:4px 7px!important;font-size:10px!important}
+}
+
+
+/* Keep the complete brand and navigation ribbon visible while scrolling */
+.site-sticky-header{position:sticky;top:0;z-index:950;background:var(--paper);box-shadow:0 3px 12px rgba(18,52,35,.10)}
+.site-sticky-header header.topbar{position:relative;top:auto}
+.site-sticky-header .excel-ribbon{position:relative;top:auto}
+#scrollToTop{position:fixed;right:24px;bottom:72px;z-index:980;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--green,#087B4B);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.22);font-size:23px;font-weight:800;line-height:1;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+#scrollToTop.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+#scrollToTop:hover{filter:brightness(1.08);transform:translateY(-2px)}
+#scrollToTop:focus-visible{outline:3px solid #F4C95D;outline-offset:3px}
+@media(max-width:760px){#scrollToTop{right:14px;bottom:62px;width:40px;height:40px;font-size:21px}}
+@media(prefers-reduced-motion:reduce){#scrollToTop{transition:none}html:focus-within{scroll-behavior:auto}}
+@media print{.site-sticky-header,#scrollToTop{display:none!important}}
+
+
+/* Amount fields stay numeric but use manual typing without spinner controls */
+input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+
+/* Clear, balanced Credit/Debit segmented selector */
+.type-toggle{display:inline-flex;align-items:stretch;gap:5px;padding:4px;background:#F3F6F4;border:1px solid #DCE6DF;border-radius:11px;overflow:visible}
+.type-toggle button{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1;min-width:82px;min-height:39px;padding:8px 13px;border:1px solid transparent!important;border-radius:8px!important;background:#fff!important;color:#344A3B!important;font-weight:700;transition:background .15s ease,border-color .15s ease,box-shadow .15s ease}
+.type-toggle button .type-toggle-icon{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.type-toggle button.active.credit{background:#E5F5EB!important;color:#126A3B!important;border-color:#24945A!important;box-shadow:0 1px 3px rgba(22,131,75,.10)}
+.type-toggle button.active.debit{background:#FCEBEC!important;color:#A52E2E!important;border-color:#D95B5B!important;box-shadow:0 1px 3px rgba(196,61,61,.10)}
+.type-toggle button:not(.active){background:#fff!important;color:#53645A!important;border-color:#E1E8E3!important}
+.type-toggle button:focus-visible{outline:2px solid #367F5A;outline-offset:2px}
+@media(max-width:760px){.type-toggle{width:100%;max-width:240px}.type-toggle button{min-width:0;min-height:39px;padding:7px 9px}}
+
 </style>
 </head>
 <body>
@@ -1285,6 +1343,7 @@ body[data-theme="purple"] .bottom-statusbar{background:#F2ECFA;border-color:#E0D
 </div>
 
 <div id="appRoot" style="display:none;">
+<div class="site-sticky-header">
 <header class="topbar">
   <div class="brand">
     <span class="mark brand-mark"><svg class="ui-icon logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V10m6 10V4m6 16v-7m4 7V7M2 21h20"/></svg><span>Site Ledger</span></span>
@@ -1329,7 +1388,7 @@ body[data-theme="purple"] .bottom-statusbar{background:#F2ECFA;border-color:#E0D
     <div class="fx-box">fx</div>
     <div class="formula-value" id="excelFormulaValue">Site Ledger</div>
   </div>
-</div>
+</div><!-- /.site-sticky-header -->
 
 <div class="shell">
   <nav class="sidebar" id="sidebar"><!-- rendered by JS --></nav>
@@ -1342,6 +1401,7 @@ body[data-theme="purple"] .bottom-statusbar{background:#F2ECFA;border-color:#E0D
   <div class="status-right"><span>Site Ledger</span><span>Accounts register</span></div>
 </div>
 
+<button id="scrollToTop" type="button" aria-label="Back to top" title="Back to top" onclick="scrollPageToTop()">↑</button>
 <div id="printArea"></div>
 </div><!-- /#appRoot -->
 
@@ -3361,8 +3421,8 @@ function setEntryType(block, type){
 
 function typeToggleHTML(block, current){
   return `<div class="type-toggle">
-    <button type="button" class="${current==='Credit'?'active credit':''}" onclick="setEntryType('${block}','Credit')">Credit</button>
-    <button type="button" class="${current==='Debit'?'active debit':''}" onclick="setEntryType('${block}','Debit')">Debit</button>
+    <button type="button" class="${current==='Credit'?'active credit':''}" onclick="setEntryType('${block}','Credit')"><svg class="type-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span>Credit</span></button>
+    <button type="button" class="${current==='Debit'?'active debit':''}" onclick="setEntryType('${block}','Debit')"><svg class="type-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M7 17h10V7"/></svg><span>Debit</span></button>
   </div>`;
 }
 
@@ -4296,6 +4356,18 @@ function escapeJs(s){
 window.addEventListener('online', () => {
   if(currentUser && db){ flushOfflinePending(currentUser.uid).catch(e => console.error(e)); }
 });
+
+
+function scrollPageToTop(){
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+(function initScrollToTop(){
+  const button=document.getElementById('scrollToTop');
+  if(!button || !button.classList || typeof button.classList.toggle !== 'function')return;
+  const update=()=>button.classList.toggle('is-visible',window.scrollY>260);
+  window.addEventListener('scroll',update,{passive:true});
+  update();
+})();
 
 /* ---------------- Boot ---------------- */
 
