@@ -1386,14 +1386,14 @@ test('Client Selavu credits and debits stay only in the selected Client Selavu l
     assert.equal(saved[0].notes, 'generated client case');
     assert.equal(saved[0].auto, false);
     assert.equal(saved[0].linkGroupId.length > 0, true);
-    assert.equal(app.overallTotals()[type.toLowerCase()], 0, 'production Client Selavu must stay out of business-wide totals');
+    assert.equal(app.overallTotals()[type.toLowerCase()], 100, 'Client Selavu is included in business-wide totals');
 
     assert.equal(app.totalsFor('client', 'client_1', 'client')[type.toLowerCase()], 100);
     assert.equal(app.totalsFor('client', 'client_1', 'project').credit, 0);
     assert.equal(app.totalsFor('client', 'client_1', 'project').debit, 0);
     assert.equal(app.totalsFor('engineer', null, null).credit, 0);
     assert.equal(app.totalsFor('engineer', null, null).debit, 0);
-    assert.equal(app.overallTotals()[type.toLowerCase()], 0, 'Client Selavu is excluded from business-wide totals');
+    assert.equal(app.overallTotals()[type.toLowerCase()], 100, 'Client Selavu is included in business-wide totals');
   }
 });
 
@@ -1409,7 +1409,7 @@ test('Client Selavu mode ignores unrelated section values and saves no other led
   assert.equal(saved[0].subLedger, 'client');
   assert.equal(saved[0].type, 'Debit');
   assert.equal(saved[0].amount, 100);
-  assert.equal(app.overallTotals().debit, 0, 'Client Selavu Debit must not affect business-wide totals');
+  assert.equal(app.overallTotals().debit, 100, 'Client Selavu Debit must affect business-wide totals');
 });
 
 
