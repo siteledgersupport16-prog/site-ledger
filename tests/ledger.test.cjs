@@ -1402,19 +1402,26 @@ test('Client Selavu credits and debits are mirrored to the main Engineer ledger'
   }
 });
 
-test('Client Selavu mode ignores unrelated section values and saves no other ledger entries', async () => {
+test('Client Selavu mode ignores unrelated section values and saves only its primary entry plus Engineer mirror', async () => {
   const app = loadApplication('staging/index.html');
   prepareDailyEntry(app, ['client', 'labour', 'material', 'supplier', 'engineer'], 'Debit');
   app.document.getElementById('de_client_account').value = 'client_1:client';
   await app.saveDailyEntry();
 
   const saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
-  assert.equal(saved.length, 1, 'Client Selavu save failed; captured alerts: ' + JSON.stringify(app.__alerts));
-  assert.equal(saved[0].section, 'client');
-  assert.equal(saved[0].subLedger, 'client');
-  assert.equal(saved[0].type, 'Debit');
-  assert.equal(saved[0].amount, 100);
-  assert.equal(app.overallTotals().debit, 100, 'Client Selavu Debit must affect business-wide totals');
+  assert.equal(saved.length, 2, 'Client Selavu should save one primary and one linked Engineer mirror');
+  const primary = saved.find(tx => tx.section === 'client');
+  const mirror = saved.find(tx => tx.section === 'engineer');
+  assert.ok(primary && mirror);
+  assert.equal(primary.subLedger, 'client');
+  assert.equal(primary.type, 'Debit');
+  assert.equal(primary.amount, 100);
+  assert.equal(primary.auto, false);
+  assert.equal(mirror.type, 'Debit');
+  assert.equal(mirror.amount, 100);
+  assert.equal(mirror.auto, true);
+  assert.equal(mirror.linkGroupId, primary.linkGroupId);
+  assert.equal(app.overallTotals().debit, 100, 'linked Engineer mirror must not double-count business-wide totals');
 });
 
 
