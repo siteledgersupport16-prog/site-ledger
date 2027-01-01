@@ -2935,25 +2935,33 @@ async function saveDailyEntry(){
     ensureAccountExists('client', sharedClientId, 'client');
     if(sharedClientId && !['client','project'].includes(sharedClientSub)) throw new Error('The selected client ledger is invalid.');
 
-    // Client Selavu is a standalone ledger: never mirror it to Engineer or any other section.
+    // Client Selavu is recorded in its own ledger and mirrored to the main Engineer ledger.
     if(sharedClientId && sharedClientSub === 'client'){
       const clientAmt = readEntryAmount('de_client_amount', 'Client');
       if(clientAmt === null) throw new Error('Enter an amount for the Client Selavu entry.');
       const notes = document.getElementById('de_client_notes').value.trim();
+      const linkGroupId = uid('lg');
+      const createdAt = Date.now();
       state.transactions.push({
         id:uid('t'), date, section:'client', accountId:sharedClientId, subLedger:'client',
         type:pendingClientType, amount:clientAmt, notes,
-        linkGroupId:uid('lg'), auto:false, createdAt:Date.now()
+        linkGroupId, auto:false, createdAt
+      });
+      state.transactions.push({
+        id:uid('t'), date, section:'engineer', accountId:null, subLedger:null,
+        type:pendingClientType, amount:clientAmt,
+        notes:notes || ('Client Selavu: ' + accountName('client', sharedClientId)),
+        linkGroupId, auto:true, createdAt:createdAt + 1
       });
       const ok = await saveState();
       if(!ok){
         state = previousState;
         render();
-        alert('The Client Selavu entry could not be saved to Firebase. No entry was added. Please fix the connection and try again.');
+        alert('The Client Selavu entry and its Engineer mirror could not be saved to Firebase. No entry was added. Please fix the connection and try again.');
         return;
       }
       presetAccount = null;
-      alert('1 Client Selavu entry saved. It was recorded only in the selected Client Selavu account.');
+      alert('Client Selavu entry saved with a linked entry in the main Engineer account.');
       render();
       scrollPageToTop();
       return;
