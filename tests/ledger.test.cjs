@@ -868,11 +868,12 @@ test('generated Daily Entry combinations save every selected section and mirror 
       assert.equal(new Set(saved.map(tx => tx.linkGroupId)).size, selected.length, 'each entry gets its own link group');
       const expectedEngineerMirrors =
         (selected.includes('labour') ? 1 : 0) +
-        (selected.includes('material') ? 1 : 0) +
-        (selected.includes('supplier') ? 1 : 0) +
+        (type === 'Debit' && selected.includes('material') ? 1 : 0) +
+        (type === 'Debit' && selected.includes('supplier') ? 1 : 0) +
         (selected.includes('client') ? 1 : 0);
       const expectedClientMirrors = selected.includes('client')
-        ? ['labour', 'material', 'supplier'].filter(section => selected.includes(section)).length +
+        ? (selected.includes('labour') ? 1 : 0) +
+          (type === 'Debit' ? ['material', 'supplier'].filter(section => selected.includes(section)).length : 0) +
           (selected.includes('engineer') ? 1 : 0)
         : 0;
       assert.equal(mirrors.filter(tx => tx.section === 'engineer').length, expectedEngineerMirrors);
@@ -881,9 +882,10 @@ test('generated Daily Entry combinations save every selected section and mirror 
       assert.equal(saved.filter(tx => tx.section === 'engineer' && !tx.auto).length, selected.includes('engineer') ? 1 : 0);
       assert.equal(saved.filter(tx => tx.section === 'client' && tx.subLedger === 'project' && tx.auto).length, expectedClientMirrors);
       const totals = app.overallTotals();
-      assert.equal(totals[type.toLowerCase()], selected.length * 100);
+      const includedCount = selected.length - (type === 'Credit' ? ['material', 'supplier'].filter(section => selected.includes(section)).length : 0);
+      assert.equal(totals[type.toLowerCase()], includedCount * 100);
       assert.equal(totals[type === 'Credit' ? 'debit' : 'credit'], 0);
-      assert.equal(totals.balance, type === 'Credit' ? selected.length * 100 : -selected.length * 100);
+      assert.equal(totals.balance, type === 'Credit' ? includedCount * 100 : -includedCount * 100);
       assert.equal(app.__alerts.some(message => /saved/.test(message)), true);
       combinations++;
     }
