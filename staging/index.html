@@ -2128,9 +2128,14 @@ function setAccountDatesExpanded(section, accountId, subLedger, open){
 }
 
 function overallTotals(){
-  // Count each real/typed business transaction, including standalone Client Selavu.
-  // Automatic mirrors are ledger copies, not additional business cash movements.
-  return totalsFromTransactions(state.transactions.filter(t => !t.auto));
+  // Count real business cash movements once. Supplier and Material credits are
+  // account-only entries; their debits affect Complete Cash. Automatic mirrors
+  // remain excluded because they are ledger copies of the primary transaction.
+  return totalsFromTransactions(state.transactions.filter(t =>
+    !t.auto && !(
+      (t.section === 'supplier' || t.section === 'material') && t.type === 'Credit'
+    )
+  ));
 }
 
 function sectionGrandTotal(section){
@@ -2287,12 +2292,15 @@ async function saveDailyEntry(){
       const lg = uid('lg');
       const notes = document.getElementById('de_material_notes').value.trim();
       state.transactions.push({ id:uid('t'), date, section:'material', accountId:materialAcc, subLedger:null, type:pendingMaterialType, amount:materialAmt, notes, linkGroupId:lg, auto:false, createdAt:createdAt++ });
-      state.transactions.push({ id:uid('t'), date, section:'engineer', accountId:null, subLedger:null, type:pendingMaterialType, amount:materialAmt, notes:notes || ('Material: ' + accountName('material', materialAcc)), linkGroupId:lg, auto:true, createdAt:createdAt++ });
-      if(sharedClientId){
-        state.transactions.push({ id:uid('t'), date, section:'client', accountId:sharedClientId, subLedger:'project', type:pendingMaterialType, amount:materialAmt, notes:notes || ('From Material: ' + accountName('material', materialAcc)), linkGroupId:lg, auto:true, createdAt:createdAt++ });
-      }
-      if(linkSupplier){
-        state.transactions.push({ id:uid('t'), date, section:'supplier', accountId:linkSupplier, subLedger:null, type:pendingMaterialType, amount:materialAmt, notes:notes || ('Material: ' + accountName('material', materialAcc)), linkGroupId:lg, auto:true, createdAt:createdAt++ });
+      // Only Material debits represent business cash outflow and mirror to Engineer.
+      if(pendingMaterialType === 'Debit'){
+        state.transactions.push({ id:uid('t'), date, section:'engineer', accountId:null, subLedger:null, type:pendingMaterialType, amount:materialAmt, notes:notes || ('Material: ' + accountName('material', materialAcc)), linkGroupId:lg, auto:true, createdAt:createdAt++ });
+        if(sharedClientId){
+          state.transactions.push({ id:uid('t'), date, section:'client', accountId:sharedClientId, subLedger:'project', type:pendingMaterialType, amount:materialAmt, notes:notes || ('From Material: ' + accountName('material', materialAcc)), linkGroupId:lg, auto:true, createdAt:createdAt++ });
+        }
+        if(linkSupplier){
+          state.transactions.push({ id:uid('t'), date, section:'supplier', accountId:linkSupplier, subLedger:null, type:pendingMaterialType, amount:materialAmt, notes:notes || ('Material: ' + accountName('material', materialAcc)), linkGroupId:lg, auto:true, createdAt:createdAt++ });
+        }
       }
       savedCount++;
     }
@@ -2302,9 +2310,12 @@ async function saveDailyEntry(){
       const lg = uid('lg');
       const notes = document.getElementById('de_supplier_notes').value.trim();
       state.transactions.push({ id:uid('t'), date, section:'supplier', accountId:supplierAcc, subLedger:null, type:pendingSupplierType, amount:supplierAmt, notes, linkGroupId:lg, auto:false, createdAt:createdAt++ });
-      state.transactions.push({ id:uid('t'), date, section:'engineer', accountId:null, subLedger:null, type:pendingSupplierType, amount:supplierAmt, notes:notes || ('Supplier: ' + accountName('supplier', supplierAcc)), linkGroupId:lg, auto:true, createdAt:createdAt++ });
-      if(sharedClientId){
-        state.transactions.push({ id:uid('t'), date, section:'client', accountId:sharedClientId, subLedger:'project', type:pendingSupplierType, amount:supplierAmt, notes:notes || ('From Supplier: ' + accountName('supplier', supplierAcc)), linkGroupId:lg, auto:true, createdAt:createdAt++ });
+      // Only Supplier debits represent business cash outflow and mirror to Engineer.
+      if(pendingSupplierType === 'Debit'){
+        state.transactions.push({ id:uid('t'), date, section:'engineer', accountId:null, subLedger:null, type:pendingSupplierType, amount:supplierAmt, notes:notes || ('Supplier: ' + accountName('supplier', supplierAcc)), linkGroupId:lg, auto:true, createdAt:createdAt++ });
+        if(sharedClientId){
+          state.transactions.push({ id:uid('t'), date, section:'client', accountId:sharedClientId, subLedger:'project', type:pendingSupplierType, amount:supplierAmt, notes:notes || ('From Supplier: ' + accountName('supplier', supplierAcc)), linkGroupId:lg, auto:true, createdAt:createdAt++ });
+        }
       }
       savedCount++;
     }
