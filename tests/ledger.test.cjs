@@ -1371,7 +1371,7 @@ test('Client selector names both ledgers explicitly and toggles Client Selavu-on
   assert.equal(help.style.display, '');
 });
 
-test('Client Selavu credits and debits stay only in the selected Client Selavu ledger', async () => {
+test('Client Selavu credits and debits are mirrored to the main Engineer ledger', async () => {
   for (const type of ['Credit', 'Debit']) {
     const app = loadApplication('staging/index.html');
     prepareDailyEntry(app, ['client'], type);
@@ -1379,23 +1379,26 @@ test('Client Selavu credits and debits stay only in the selected Client Selavu l
     await app.saveDailyEntry();
 
     const saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
-    assert.equal(saved.length, 1, 'Client Selavu creates exactly one transaction');
-    assert.equal(saved[0].section, 'client');
-    assert.equal(saved[0].accountId, 'client_1');
-    assert.equal(saved[0].subLedger, 'client');
-    assert.equal(saved[0].type, type);
-    assert.equal(saved[0].amount, 100);
-    assert.equal(saved[0].notes, 'generated client case');
-    assert.equal(saved[0].auto, false);
-    assert.equal(saved[0].linkGroupId.length > 0, true);
-    assert.equal(app.overallTotals()[type.toLowerCase()], 100, 'Client Selavu is included in business-wide totals');
-
+    assert.equal(saved.length, 2, 'Client Selavu creates a primary entry and one Engineer mirror');
+    const primary = saved.find(tx => tx.section === 'client');
+    const mirror = saved.find(tx => tx.section === 'engineer');
+    assert.ok(primary && mirror);
+    assert.equal(primary.accountId, 'client_1');
+    assert.equal(primary.subLedger, 'client');
+    assert.equal(primary.type, type);
+    assert.equal(primary.amount, 100);
+    assert.equal(primary.notes, 'generated client case');
+    assert.equal(primary.auto, false);
+    assert.equal(mirror.type, type);
+    assert.equal(mirror.amount, 100);
+    assert.equal(mirror.auto, true);
+    assert.equal(mirror.linkGroupId, primary.linkGroupId);
+    assert.equal(mirror.notes, 'generated client case');
+    assert.equal(app.overallTotals()[type.toLowerCase()], 100, 'linked mirror must not double-count business totals');
     assert.equal(app.totalsFor('client', 'client_1', 'client')[type.toLowerCase()], 100);
     assert.equal(app.totalsFor('client', 'client_1', 'project').credit, 0);
     assert.equal(app.totalsFor('client', 'client_1', 'project').debit, 0);
-    assert.equal(app.totalsFor('engineer', null, null).credit, 0);
-    assert.equal(app.totalsFor('engineer', null, null).debit, 0);
-    assert.equal(app.overallTotals()[type.toLowerCase()], 100, 'Client Selavu is included in business-wide totals');
+    assert.equal(app.totalsFor('engineer', null, null)[type.toLowerCase()], 100);
   }
 });
 
@@ -1444,7 +1447,7 @@ test('Production Client selector clearly labels both ledgers and switches to Cli
   assert.equal(help.style.display, '');
 });
 
-test('Production Client Selavu Credit and Debit entries never create Engineer or other ledger mirrors', async () => {
+test('Production Client Selavu Credit and Debit entries create linked Engineer mirrors', async () => {
   for (const type of ['Credit', 'Debit']) {
     const app = loadApplication('index.html');
     prepareDailyEntry(app, ['client', 'labour', 'material', 'supplier', 'engineer'], type);
@@ -1452,18 +1455,23 @@ test('Production Client Selavu Credit and Debit entries never create Engineer or
     await app.saveDailyEntry();
 
     const saved = JSON.parse(vm.runInContext('JSON.stringify(state.transactions)', app));
-    assert.equal(saved.length, 1, 'Client Selavu save failed; captured alerts: ' + JSON.stringify(app.__alerts));
-    assert.equal(saved[0].section, 'client');
-    assert.equal(saved[0].accountId, 'client_1');
-    assert.equal(saved[0].subLedger, 'client');
-    assert.equal(saved[0].type, type);
-    assert.equal(saved[0].amount, 100);
-    assert.equal(saved[0].auto, false);
+    assert.equal(saved.length, 2, 'Client Selavu creates one primary entry and one Engineer mirror');
+    const primary = saved.find(tx => tx.section === 'client');
+    const mirror = saved.find(tx => tx.section === 'engineer');
+    assert.ok(primary && mirror);
+    assert.equal(primary.accountId, 'client_1');
+    assert.equal(primary.subLedger, 'client');
+    assert.equal(primary.type, type);
+    assert.equal(primary.amount, 100);
+    assert.equal(primary.auto, false);
+    assert.equal(mirror.type, type);
+    assert.equal(mirror.amount, 100);
+    assert.equal(mirror.auto, true);
+    assert.equal(mirror.linkGroupId, primary.linkGroupId);
     assert.equal(app.totalsFor('client', 'client_1', 'client')[type.toLowerCase()], 100);
     assert.equal(app.totalsFor('client', 'client_1', 'project').credit, 0);
     assert.equal(app.totalsFor('client', 'client_1', 'project').debit, 0);
-    assert.equal(app.totalsFor('engineer', null, null).credit, 0);
-    assert.equal(app.totalsFor('engineer', null, null).debit, 0);
+    assert.equal(app.totalsFor('engineer', null, null)[type.toLowerCase()], 100);
   }
 });
 
